@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='amd-ps4-shell-v9';
+const CACHE='amd-ps4-shell-v10';
 const ASSETS=[
  './','./index.html','./style.css','./app.js','./sw.js',
  './manifest.webmanifest','./data/firmware.json','./data/tools.json'
@@ -16,14 +16,23 @@ self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
  const requestUrl=new URL(event.request.url);
  if(requestUrl.origin!==self.location.origin)return;
- event.respondWith(caches.match(event.request).then(cached=>{
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  const cached=await cache.match(event.request);
   if(cached)return cached;
-  return fetch(event.request).then(response=>{
-   if(response.ok){
-    const copy=response.clone();
-    caches.open(CACHE).then(cache=>cache.put(event.request,copy)).catch(()=>{});
-   }
+  try{
+   const response=await fetch(event.request);
+   if(response.ok)cache.put(event.request,response.clone()).catch(()=>{});
    return response;
-  }).catch(()=>caches.match('./index.html'));
- }));
+  }catch(error){
+   if(event.request.mode==='navigate'){
+    const fallback=await cache.match('./index.html');
+    if(fallback)return fallback;
+   }
+   return new Response('غير متصل بالإنترنت والملف المطلوب غير مخزن محلياً.',{
+    status:503,
+    headers:{'Content-Type':'text/plain; charset=utf-8'}
+   });
+  }
+ })());
 });
