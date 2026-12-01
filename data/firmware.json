@@ -879,11 +879,11 @@
     },
     {
       "version": "14.01",
-      "status": "unsupported",
+      "status": "pending_verification",
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لا توجد سلسلة موثقة بشكل مستقل لهذا الرقم في سجل Amd.Ps4. تحقق من رقم Firmware الظاهر فعلياً في إعدادات جهازك ولا تعتمد على إدخاله يدوياً.",
+      "notes": "لم يضف Amd.Ps4 سلسلة محددة لهذا الرقم لعدم وجود توثيق مستقل دقيق له في السجل. راجع رقم النظام الفعلي ومصدر WebKitty قبل الاستنتاج.",
       "host_chain": null,
       "host_source": null,
       "host_chains": [],
