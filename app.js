@@ -12,7 +12,7 @@ let activeToolFilter='all';
 function renderFirmwareDetails(item){
   if(!item){firmwareDetails.textContent='';return;}
   firmwareDetails.replaceChildren();
-  const rows=[['حالة التحقق','بانتظار التحقق'],['ملف الاستغلال',item.exploit?'مسجل في بيانات المشروع':'غير مضاف'],['الحمولات',item.payloads?.length?item.payloads.length+' ملف/ملفات مسجلة':'لا توجد حمولات مسجلة'],['العمل دون إنترنت',item.offline_ready?'مسجل كجاهز — يحتاج اختباراً فعلياً':'غير جاهز']];
+  const rows=[['حالة التحقق',item.status==='verified'?'تم التحقق':item.status==='unsupported'?'غير مدعوم':'بانتظار التحقق من المصدر والجهاز'],['ملف الاستغلال',item.exploit?'مسجل في بيانات المشروع':'غير مضاف'],['الحمولات',item.payloads?.length?item.payloads.length+' ملف/ملفات مسجلة':'لا توجد حمولات مسجلة'],['العمل دون إنترنت',item.offline_ready?'مسجل كجاهز — يحتاج اختباراً فعلياً':'غير جاهز']];
   for(const [label,value] of rows){const row=document.createElement('div');row.className='detail-row';const name=document.createElement('span');const result=document.createElement('strong');name.textContent=label;result.textContent=value;row.append(name,result);firmwareDetails.append(row);}
   const note=document.createElement('p');note.className='detail-note';note.textContent=item.notes||'لا توجد ملاحظات.';firmwareDetails.append(note);
 }
@@ -84,7 +84,7 @@ document.getElementById('tool-filters').addEventListener('click',event=>{
 async function checkLocalFiles(){
  if(!('caches'in window)){offlineResult.textContent='المتصفح لا يدعم فحص التخزين المحلي عبر Cache API.';return;}
  try{
-  const cache=await caches.open('amd-ps4-shell-v3');const missing=[];
+  const cache=await caches.open('amd-ps4-shell-v4');const missing=[];
   for(const file of coreFiles)if(!await cache.match(new URL(file,document.baseURI).href))missing.push(file);
   offlineResult.textContent=missing.length===0?'ملفات الواجهة وسجلات الأدوات موجودة في التخزين المحلي. افصل الإنترنت واختبر فتح الصفحة للتأكد عملياً.':'لم يكتمل التخزين المحلي. الملفات الناقصة: '+missing.join('، ');
  }catch(error){offlineResult.textContent='تعذر فحص التخزين المحلي. أعد تحميل الصفحة وحاول مرة أخرى.';}
