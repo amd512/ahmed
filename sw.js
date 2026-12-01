@@ -1,4 +1,4 @@
-const CACHE='amd-ps4-shell-v5';
+const CACHE='amd-ps4-shell-v6';
 const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./data/firmware.json','./data/tools.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('amd-ps4-shell-')&&key!==CACHE).map(key=>caches.delete(key))))));
