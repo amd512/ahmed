@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='amd-ps4-shell-v9';
+const CACHE_NAME='amd-ps4-shell-v10';
 const select=document.getElementById('firmware');
 const firmwareResult=document.getElementById('firmware-result');
 const firmwareDetails=document.getElementById('firmware-details');
@@ -166,11 +166,17 @@ async function checkLocalFiles(){
   const cache=await caches.open(CACHE_NAME);const missing=[];
   for(const file of coreFiles){
    const url=new URL(file,document.baseURI).href;
-   if(!await cache.match(url))missing.push(file);
+   const response=await cache.match(url);
+   if(!response||!response.ok)missing.push(file);
   }
-  offlineResult.textContent=missing.length===0
-   ?'اكتمل وجود ملفات الواجهة والسجلات في التخزين المحلي. افصل الإنترنت وأعد فتح الموقع لاختبار العمل الفعلي.'
-   :'التخزين غير مكتمل. الملفات غير الموجودة: '+missing.join('، ');
+  const controlled='serviceWorker'in navigator&&Boolean(navigator.serviceWorker.controller);
+  if(missing.length){
+   offlineResult.textContent='التخزين غير مكتمل. الملفات غير الموجودة أو غير الصالحة: '+missing.join('، ');
+  }else if(!controlled){
+   offlineResult.textContent='الملفات موجودة في التخزين، لكن هذه الصفحة ليست تحت تحكم Service Worker بعد. أعد تحميل الموقع مع الإنترنت ثم أعد الفحص قبل فصل الاتصال.';
+  }else{
+   offlineResult.textContent='نجح فحص ملفات الواجهة والسجلات، والصفحة تحت تحكم Service Worker. افصل الإنترنت وأعد فتح الموقع لإجراء اختبار Offline فعلي؛ هذا الفحص لا يختبر هوست WebKitty أو الحمولات.';
+  }
  }catch(error){offlineResult.textContent='تعذر فحص التخزين المحلي. أعد تحميل الصفحة وحاول مرة أخرى.';}
 }
 document.getElementById('check-offline').addEventListener('click',checkLocalFiles);
