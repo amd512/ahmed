@@ -56,6 +56,12 @@ const requiredAssets = [
   './', './index.html', './style.css', './app.js', './sw.js',
   './manifest.webmanifest', './guide-11.00.html', './data/firmware.json', './data/tools.json'
 ];
+// GitHub Pages deployment must publish a complete root-level static site.
+assert.ok(fs.existsSync('index.html'), 'deployment artifact must contain root index.html');
+assert.ok(fs.existsSync('.nojekyll'), 'deployment artifact must contain root .nojekyll');
+for (const asset of requiredAssets.filter(item => item !== './')) {
+  assert.ok(fs.existsSync(asset.replace(/^\.\//, '')), 'deployment asset is missing: ' + asset);
+}
 for (const asset of requiredAssets) {
   assert.ok(sw.includes("'" + asset + "'"), 'service worker does not precache: ' + asset);
 }
