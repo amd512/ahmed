@@ -7,6 +7,7 @@ const toolsPath='./data/tools.json';
 const coreFiles=['./','./index.html','./style.css','./app.js','./sw.js','./manifest.webmanifest',catalogPath,toolsPath];
 let firmwareCatalog=null;
 let toolsCatalog=null;
+let activeToolFilter='all';
 
 function renderFirmwareDetails(item){
   if(!item){firmwareDetails.textContent='';return;}
@@ -33,6 +34,7 @@ function showSelectedFirmware(){
  localStorage.setItem('amdps4-firmware',version);
  firmwareResult.textContent='الإصدار '+version+' موجود في سجل المشروع، لكن التوافق لم يتم التحقق منه ولا توجد ملفات تشغيل معتمدة له حالياً.';
  renderFirmwareDetails(item);
+ renderTools(activeToolFilter);
 }
 document.getElementById('check-button').addEventListener('click',showSelectedFirmware);
 select.addEventListener('change',showSelectedFirmware);
@@ -42,9 +44,13 @@ function statusLabel(status){
  return labels[status]||'قيد التحقق';
 }
 function renderTools(filter='all'){
+ activeToolFilter=filter;
  const list=document.getElementById('tools-list');list.replaceChildren();
  if(!toolsCatalog){list.textContent='تعذر تحميل دليل الأدوات.';return;}
- const items=toolsCatalog.tools.filter(item=>filter==='all'||item.category===filter);
+ const selected=select.value;
+ const compatibleOnly=document.getElementById('compatible-only')?.checked===true;
+ const items=toolsCatalog.tools.filter(item=>(filter==='all'||item.category===filter)&&(!compatibleOnly||(selected&&item.firmware?.includes(selected))));
+ if(items.length===0){list.textContent=compatibleOnly?'لا توجد أداة في السجل تذكر هذا الإصدار صراحةً. هذا لا يعني عدم وجود دعم؛ راجع المصادر الأصلية.':'لا توجد عناصر في هذا التصنيف.';return;}
  for(const item of items){
   const card=document.createElement('article');card.className='tool-card';
   const head=document.createElement('div');head.className='tool-head';
@@ -69,6 +75,7 @@ async function loadToolsCatalog(){
   notice.textContent=toolsCatalog.notice||'تحقق من التوافق قبل الاستخدام.';
  }catch(error){document.getElementById('tools-list').textContent='تعذر تحميل دليل الأدوات. أعد تحميل الصفحة مع الإنترنت.';}
 }
+document.getElementById('compatible-only').addEventListener('change',()=>renderTools(activeToolFilter));
 document.getElementById('tool-filters').addEventListener('click',event=>{
  const button=event.target.closest('button[data-filter]');if(!button)return;
  document.querySelectorAll('.filter').forEach(item=>item.classList.toggle('active',item===button));
