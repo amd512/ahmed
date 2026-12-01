@@ -62,7 +62,9 @@ function renderTools(filter='all'){
   const note=document.createElement('p');note.className='detail-note';note.textContent=item.note;
   card.append(head,category,description,note);
   if(item.firmware?.length){const versions=document.createElement('p');versions.className='tool-versions';versions.textContent='إصدارات مذكورة في المصدر: '+item.firmware.join('، ');card.append(versions);}
-  if(item.release_url){const rel=document.createElement('a');rel.className='source-link';rel.href=item.release_url;rel.target='_blank';rel.rel='noopener noreferrer';rel.textContent='إصدار GoldHEN التجريبي 2.4b18.14';card.append(rel);}\n  if(item.official_releases){const official=document.createElement('a');official.className='source-link';official.href=item.official_releases;official.target='_blank';official.rel='noopener noreferrer';official.textContent='صفحة إصدارات GitHub';card.append(official);}\n  if(item.url){const link=document.createElement('a');link.className='source-link';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح مصدر المطور';card.append(link);}
+  if(item.release_url){const rel=document.createElement('a');rel.className='source-link';rel.href=item.release_url;rel.target='_blank';rel.rel='noopener noreferrer';rel.textContent='إصدار GoldHEN التجريبي 2.4b18.14';card.append(rel);}
+  if(item.official_releases){const official=document.createElement('a');official.className='source-link';official.href=item.official_releases;official.target='_blank';official.rel='noopener noreferrer';official.textContent='صفحة إصدارات GitHub';card.append(official);}
+  if(item.url){const link=document.createElement('a');link.className='source-link';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح مصدر المطور';card.append(link);}
   else{const pending=document.createElement('span');pending.className='source-pending';pending.textContent='لم يعتمد رابط المصدر بعد';card.append(pending);}
   list.append(card);
  }
@@ -84,7 +86,7 @@ document.getElementById('tool-filters').addEventListener('click',event=>{
 async function checkLocalFiles(){
  if(!('caches'in window)){offlineResult.textContent='المتصفح لا يدعم فحص التخزين المحلي عبر Cache API.';return;}
  try{
-  const cache=await caches.open('amd-ps4-shell-v5');const missing=[];
+  const cache=await caches.open('amd-ps4-shell-v6');const missing=[];
   for(const file of coreFiles)if(!await cache.match(new URL(file,document.baseURI).href))missing.push(file);
   offlineResult.textContent=missing.length===0?'ملفات الواجهة وسجلات الأدوات موجودة في التخزين المحلي. افصل الإنترنت واختبر فتح الصفحة للتأكد عملياً.':'لم يكتمل التخزين المحلي. الملفات الناقصة: '+missing.join('، ');
  }catch(error){offlineResult.textContent='تعذر فحص التخزين المحلي. أعد تحميل الصفحة وحاول مرة أخرى.';}
