@@ -227,6 +227,12 @@ document.getElementById('update-cache').addEventListener('click',async()=>{
   offlineResult.textContent='تم طلب التحديث. أعد تحميل الصفحة بعد لحظات، ثم افحص الملفات المخزنة.';
  }catch(error){offlineResult.textContent='تعذر تحديث التخزين. تحقق من الاتصال ثم أعد المحاولة.';}
 });
+document.getElementById('start-button').addEventListener('click',()=>{
+ const target=document.getElementById('firmware-search');
+ target.scrollIntoView({behavior:'smooth',block:'center'});
+ if(!target.disabled)target.focus();
+ firmwareResult.textContent='افتح PS4: الإعدادات ← النظام ← معلومات النظام، ثم اختر رقم إصدار البرنامج نفسه من القائمة.';
+});
 loadFirmwareCatalog();
 loadToolsCatalog();
 if('serviceWorker'in navigator){
