@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='amd-ps4-shell-v10';
+const CACHE_NAME='amd-ps4-shell-v11';
 const select=document.getElementById('firmware');
 const firmwareSearch=document.getElementById('firmware-search');
 const firmwareCount=document.getElementById('firmware-count');
@@ -25,11 +25,19 @@ function setSiteStatus(message,kind='pending'){
  dot.className=kind==='ok'?'dot-ok':kind==='error'?'dot-error':'';
  siteStatus.append(dot,document.createTextNode(message));
 }
+function getGoldhenCompatibility(version){
+ const official=toolsCatalog?.tools?.find(item=>item.id==='goldhen');
+ if(!official)return 'بيانات GoldHEN لم تُحمّل بعد';
+ return Array.isArray(official.firmware)&&official.firmware.includes(version)
+  ?'الإصدار مدرج ضمن قائمة التوافق المنشورة لـ GoldHEN الرسمي'
+  :'الإصدار غير مدرج في قائمة التوافق المنشورة لـ GoldHEN الرسمي؛ هذا لا يثبت استحالة وجود دعم آخر';
+}
 function renderFirmwareDetails(item){
  firmwareDetails.replaceChildren();
  if(!item)return;
  const rows=[
   ['حالة التحقق',firmwareLabels[item.status]||'غير مصنف'],
+  ['توافق GoldHEN الرسمي',getGoldhenCompatibility(item.version)],
   ['سلسلة الهوست الخارجي',item.host_chain||'لا توجد سلسلة مدرجة'],
   ['مرجع السلسلة',item.host_source||'لا توجد سلسلة موثقة لهذا الإصدار'],
   ['ملاحظة الاختبار',item.host_test_claim||'لا توجد نتيجة اختبار محلي'],
@@ -56,7 +64,9 @@ async function loadFirmwareCatalog(){
   firmwareCatalog=data;
   populateFirmwareOptions();
   select.disabled=false;firmwareSearch.disabled=false;document.getElementById('check-button').disabled=false;
-  const saved=localStorage.getItem('amdps4-firmware');
+  const linked=new URLSearchParams(location.search).get('fw');
+  let saved=linked;
+  if(!saved){try{saved=localStorage.getItem('amdps4-firmware');}catch(error){}}
   if(saved&&data.firmware_versions.some(item=>item.version===saved))select.value=saved;
   if(select.value)showSelectedFirmware();
   else firmwareResult.textContent='تم تحميل '+data.firmware_versions.length+' إصداراً في السجل. اختر إصدار جهازك.';
@@ -82,6 +92,7 @@ function showSelectedFirmware(){
  const item=firmwareCatalog.firmware_versions.find(entry=>entry.version===version);
  if(!item)return;
  try{localStorage.setItem('amdps4-firmware',version);}catch(error){}
+ const url=new URL(location.href);url.searchParams.set('fw',version);history.replaceState(null,'',url);
  const label=firmwareLabels[item.status]||'حالة غير مصنفة';
  firmwareResult.textContent='النظام '+version+': '+label+'. هذه حالة السجل وليست اختباراً مباشراً لجهازك.';
  renderFirmwareDetails(item);
@@ -158,6 +169,7 @@ async function loadToolsCatalog(){
   toolsCatalog=await response.json();
   if(!Array.isArray(toolsCatalog.tools))throw new Error('invalid tools catalog');
   renderTools();
+  if(select.value)showSelectedFirmware();
   notice.textContent=toolsCatalog.notice||'تحقق من التوافق قبل الاستخدام.';
  }catch(error){
   document.getElementById('tools-list').textContent='تعذر تحميل دليل الأدوات. أعد تحميل الصفحة مع الإنترنت.';
