@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="دليل Amd.Ps4 لتشغيل PPPwn وGoldHEN على PS4 إصدار 11.00 من مصدر المطور.">
+  <title>Amd.Ps4 | دليل PPPwn وGoldHEN 11.00</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">A</span><span>Amd<span class="accent">.Ps4</span></span></a>
+    <a class="source-link" href="./">العودة إلى الرئيسية</a>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">FIRMWARE 11.00 · PPPWN</p>
+      <h1>تشغيل <span class="accent">GoldHEN</span></h1>
+      <p class="lead">هذا المسار مخصص لجهاز PS4 بنظام 11.00 باستخدام PPPwn عبر كابل Ethernet وحاسوب Linux، ثم تحميل GoldHEN بواسطة Stage 2 المخصص من SiSTR0.</p>
+      <div class="notice"><strong>مهم:</strong> متصفح PS4 وحده لا ينفّذ PPPwn على إصدار 11.00. هذا الاستغلال شبكي ويحتاج حاسوباً بمنفذ Ethernet أو محول USB إلى Ethernet وكابل شبكة. لا تحدّث نظام الجهاز ولا تستخدم ملفات Stage 2 مجهولة.</div>
+    </section>
+
+    <section class="panel">
+      <h2>المتطلبات</h2>
+      <ol>
+        <li>جهاز PS4 على إصدار 11.00 بالضبط.</li>
+        <li>حاسوب يعمل بـ Linux، أو آلة Linux افتراضية مع ضبط بطاقة الشبكة على Bridged.</li>
+        <li>منفذ Ethernet في الحاسوب أو محول USB-Ethernet متوافق، وكابل شبكة يصل الحاسوب بالـ PS4.</li>
+        <li>ذاكرة USB مهيأة exFAT.</li>
+        <li>ملف GoldHEN الرسمي من صفحة الإصدارات الأصلية.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>1 — الحصول على ملفات PPPwn الصحيحة</h2>
+      <p>استخدم فرع GoldHEN الذي يوفره SiSTR0، وليس نسخة عشوائية أو ملف Stage 2 من موقع غير معروف. افتح المستودع واقرأ قسم GoldHEN قبل البناء.</p>
+      <a class="source-link" href="https://github.com/SiSTR0/PPPwn/tree/goldhen" target="_blank" rel="noopener noreferrer">مستودع SiSTR0 — فرع GoldHEN</a>
+      <a class="source-link" href="https://github.com/TheOfficialFloW/PPPwn" target="_blank" rel="noopener noreferrer">المستودع الأصلي لـ PPPwn من TheFloW</a>
+      <p>في الطرفية على Linux نفّذ الأوامر التالية حسب تعليمات المستودع:</p>
+      <pre><code>git clone --recursive -b goldhen https://github.com/SiSTR0/PPPwn
+cd PPPwn
+make -C stage1 FW=1100 clean &amp;&amp; make -C stage1 FW=1100
+make -C stage2 FW=1100 clean &amp;&amp; make -C stage2 FW=1100</code></pre>
+      <p>لتثبيت متطلبات تشغيل سكربت Python، أنشئ بيئة افتراضية داخل مجلد المشروع:</p>
+      <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt</code></pre>
+      <p class="hint">إذا لم يكن git أو gcc أو make أو Python 3 مثبتاً، ثبّتها من مدير حزم توزيعة Linux. لا تستخدم أوامر بناء Firmware غير 1100 لهذا الدليل.</p>
+    </section>
+
+    <section class="panel">
+      <h2>2 — تجهيز GoldHEN على USB</h2>
+      <ol>
+        <li>نزّل GoldHEN من صفحة الإصدارات الرسمية فقط.</li>
+        <li>افتح الأرشيف واستخرج الملف <code>goldhen.bin</code>.</li>
+        <li>انسخ <code>goldhen.bin</code> إلى الجذر الرئيسي لذاكرة USB المهيأة exFAT، وليس داخل مجلد فرعي.</li>
+        <li>اترك الذاكرة متصلة بجهاز PS4 قبل تشغيل PPPwn.</li>
+      </ol>
+      <a class="source-link" href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener noreferrer">إصدارات GoldHEN الرسمية</a>
+      <p class="hint">ملف <code>goldhen.bin</code> هو الحمولة التي سيحمّلها Stage 2 المخصص. أما <code>stage2.bin</code> فهو جزء الاستغلال الذي يُبنى من فرع SiSTR0؛ الملفان ليسا الشيء نفسه.</p>
+    </section>
+
+    <section class="panel">
+      <h2>3 — إعداد اتصال PS4</h2>
+      <ol>
+        <li>صل كابل Ethernet مباشرة بين الحاسوب والـ PS4.</li>
+        <li>في PS4 افتح: الإعدادات ← الشبكة ← إعداد اتصال الإنترنت ← استخدام كابل LAN.</li>
+        <li>اختر «مخصص» ثم «PPPoE» في إعدادات عنوان IP.</li>
+        <li>اكتب أي اسم مستخدم وكلمة مرور لـ PPPoE.</li>
+        <li>اختر تلقائي لإعدادات DNS وMTU، ثم «عدم الاستخدام» لخادم Proxy.</li>
+        <li>قف عند شاشة «اختبار اتصال الإنترنت» ولا تبدأ الاختبار بعد.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>4 — تشغيل PPPwn</h2>
+      <p>على الحاسوب، اعرف اسم واجهة Ethernet باستخدام <code>ip -br link</code>. استبدل الاسم في الأمر التالي باسم الواجهة السلكية الفعلي لديك:</p>
+      <pre><code>sudo .venv/bin/python3 pppwn.py --interface=اسم_واجهة_الشبكة --fw=1100</code></pre>
+      <p>ابدأ تشغيل الأمر على الحاسوب، وبالتزامن اضغط زر X على «اختبار اتصال الإنترنت» في PS4. انتظر نتيجة المحاولة ولا تعِدها قبل ظهور رسالة فشل اتصال PPPoE المشار إليها في تعليمات المشروع.</p>
+      <p>عند نجاح سلسلة الاستغلال، يفترض أن ينفذ Stage 2 المخصص ويحمّل GoldHEN من ملف USB. ظهور رسالة <code>PPPwned</code> وحدها يثبت وصول الاستغلال إلى مرحلته، لكنه لا يثبت وحده تحميل GoldHEN؛ تحقق من ظهور إشعار GoldHEN على الجهاز.</p>
+      <a class="source-link" href="https://github.com/SiSTR0/PPPwn/tree/goldhen#notes-for-goldhen-version" target="_blank" rel="noopener noreferrer">تعليمات SiSTR0 الخاصة بتحميل GoldHEN</a>
+    </section>
+
+    <section class="panel">
+      <h2>ملاحظات مهمة</h2>
+      <ul>
+        <li>PPPwn مدرج رسمياً حتى Firmware 11.00؛ لا تستخدم قيمة 1100 مع إصدار مختلف.</li>
+        <li>التفعيل مؤقت عادةً؛ بعد إطفاء الجهاز بالكامل قد تحتاج إلى إعادة تشغيل PPPwn.</li>
+        <li>قد تفشل المحاولة أو يعيد الجهاز التشغيل؛ هذا لا يعني بالضرورة تلف النظام.</li>
+        <li>لا تثبّت تحديث نظام أحدث، ولا تستخدم ملفات GoldHEN أو Stage 2 من روابط مختصرة مجهولة.</li>
+        <li>هذا الدليل لم يُختبر على جهازك فعلياً. Amd.Ps4 لا يستضيف ملفات الاستغلال أو الحمولات ولا ينفذها تلقائياً.</li>
+      </ul>
+    </section>
+  </main>
+  <footer><span>Amd.Ps4</span><span>دليل مجتمعي — راجع المصادر الأصلية قبل التنفيذ</span></footer>
+</body>
+</html>
