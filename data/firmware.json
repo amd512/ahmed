@@ -1,18 +1,172 @@
 {
   "schema_version": 1,
   "project": "Amd.Ps4",
-  "notice": "تُعرض مصفوفة سلاسل WebKitty الخارجية كما يعلنها مستودع ArabPixel، مع فصلها عن توافق GoldHEN الرسمي. لا يدّعي Amd.Ps4 إجراء اختبار عتادي مستقل. الإصدار 14.01 غير مدرج في مصفوفة WebKitty.",
+  "notice": "مصفوفة السلاسل من README مشروع WebKitty الأصلي، الذي يصفها بأنها وظيفية ومختبرة. حالة Amd.Ps4 تبقى «بانتظار التحقق» حتى اختبار مستقل. توافق GoldHEN الرسمي منفصل تماماً عن سلاسل الاستغلال.",
   "firmware_versions": [
+    {
+      "version": "4.50",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "4.55",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "4.70",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "4.71",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "4.72",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "4.73",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "4.74",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "5.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "5.01",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "5.03",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
     {
       "version": "5.05",
       "status": "pending_verification",
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "Have A Bad Time + BPF Double Free",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "5.07",
@@ -20,10 +174,44 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "Have A Bad Time + BPF Double Free",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Have A Bad Time + Stack Uninitialized Read → BPF Double Free",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Have A Bad Time + Stack Uninitialized Read → BPF Double Free"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
+    },
+    {
+      "version": "6.70",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Bad Hoist → Sleirsgoevy's kexploit"
+      ],
+      "host_chain": "Bad Hoist → Sleirsgoevy's kexploit",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+    },
+    {
+      "version": "6.71",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُضيف الإصدار لأنه يقع ضمن نطاق سلسلة منشورة في جدول WebKitty. لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Bad Hoist → Sleirsgoevy's kexploit"
+      ],
+      "host_chain": "Bad Hoist → Sleirsgoevy's kexploit",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "6.72",
@@ -31,10 +219,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "Bad Hoist + sleirsgoevy's kernel exploit",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Bad Hoist → Sleirsgoevy's kexploit",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Bad Hoist → Sleirsgoevy's kexploit"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "7.00",
@@ -42,10 +234,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "PSFree/CSSFontFace + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "7.01",
@@ -53,7 +250,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "7.02",
@@ -61,7 +266,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "7.50",
@@ -69,7 +282,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "7.51",
@@ -77,7 +298,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "7.55",
@@ -85,7 +314,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "8.00",
@@ -93,7 +330,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "8.01",
@@ -101,10 +346,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "CSSFontFace/Slopkit + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "8.03",
@@ -112,7 +362,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "8.50",
@@ -120,7 +378,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "8.52",
@@ -128,10 +394,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "CSSFontFace/Slopkit + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "9.00",
@@ -139,10 +410,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "PSFree/CSSFontFace/Slopkit + Lapse أو Netctrl بحسب المسار",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "9.03",
@@ -150,7 +428,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "9.04",
@@ -158,7 +446,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "9.50",
@@ -166,7 +464,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "9.51",
@@ -174,7 +482,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse"
+      ],
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "9.60",
@@ -182,10 +500,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "PSFree + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "PSFree → Lapse | CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "PSFree → Lapse",
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "10.00",
@@ -193,10 +518,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "CSSFontFace/Slopkit + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "10.01",
@@ -204,10 +536,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "CSSFontFace/Slopkit + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "10.02",
@@ -215,10 +554,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "Slopkit + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "10.50",
@@ -226,7 +572,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "10.60",
@@ -234,10 +590,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "Slopkit + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "10.70",
@@ -245,7 +608,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "10.71",
@@ -253,7 +626,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "11.00",
@@ -261,10 +644,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "CSSFontFace/Slopkit + Lapse أو Netctrl",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "11.02",
@@ -272,10 +662,17 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "CSSFontFace + Lapse أو Netctrl",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "CSSFontFace → Lapse | CSSFontFace → Netctrl | Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "CSSFontFace → Lapse",
+        "CSSFontFace → Netctrl",
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "11.50",
@@ -283,7 +680,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_chain": "Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "11.51",
@@ -291,7 +696,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_chain": "Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "11.52",
@@ -299,7 +712,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chains": [
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_chain": "Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "12.00",
@@ -307,10 +728,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "Slopkit + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "12.02",
@@ -318,10 +744,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "Slopkit + Lapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Wobkot (Slopkit) → Lapse | Slopkit → Lapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Wobkot (Slopkit) → Lapse",
+        "Slopkit → Lapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "12.50",
@@ -329,10 +760,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "Slopkit + Netctrl/Relapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Netctrl | Slopkit → Relapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Netctrl",
+        "Slopkit → Relapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "12.52",
@@ -340,10 +776,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد.",
-      "host_chain": "Slopkit + Netctrl/Relapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Netctrl | Slopkit → Relapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Netctrl",
+        "Slopkit → Relapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "13.00",
@@ -351,10 +792,15 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "Slopkit + Netctrl/Relapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Netctrl | Slopkit → Relapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Netctrl",
+        "Slopkit → Relapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "13.02",
@@ -362,10 +808,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "Slopkit + Relapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Relapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Relapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "13.04",
@@ -373,10 +823,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "Slopkit + Relapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Relapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Relapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "13.50",
@@ -384,10 +838,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "Slopkit + Relapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Relapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Relapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "13.52",
@@ -395,10 +853,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4.",
-      "host_chain": "Slopkit + Relapse",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Relapse",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Relapse"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "14.00",
@@ -406,10 +868,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "يعرض مستودع WebKitty الحالي سلسلة Slopkit + Afterglow لهذا الإصدار ضمن مصفوفة السلاسل الوظيفية والمختبرة التي يعلنها المشروع. هذا توثيق من مشروع خارجي وليس اختباراً من Amd.Ps4. توافق GoldHEN الرسمي منفصل عن توافق سلسلة الاستغلال.",
-      "host_chain": "Slopkit + Afterglow",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Afterglow",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Afterglow"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     },
     {
       "version": "14.01",
@@ -417,9 +883,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "ملاحظات إصدار الهوست المجتمعي 1.0.7 تقول إن 14.01 مرفوض صراحةً لعدم وجود مرحلة afterglow لهذا الإصدار. ليس مدعوماً في Amd.Ps4.",
-      "host_chain": null,
-      "host_source": "غير مدرج ضمن السلاسل المدعومة في مصفوفة WebKitty الحالية"
+      "notes": "الإصدار 14.01 غير مدرج في جدول سلاسل WebKitty الحالي بين 14.00 و14.02؛ لا تعتبره مدعوماً.",
+      "host_chain": "Slopkit → Afterglow",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_chains": [
+        "Slopkit → Afterglow"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "14.02",
@@ -427,10 +898,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "يعرض مستودع WebKitty الحالي سلسلة Slopkit + Afterglow لهذا الإصدار ضمن مصفوفة السلاسل الوظيفية والمختبرة التي يعلنها المشروع. هذا توثيق من مشروع خارجي وليس اختباراً من Amd.Ps4. توافق GoldHEN الرسمي منفصل عن توافق سلسلة الاستغلال.",
-      "host_chain": "Slopkit + Afterglow",
-      "host_source": "WebKitty (ArabPixel)، مصفوفة التوافق المنشورة",
-      "host_test_claim": "المصدر يصف السلسلة بأنها وظيفية ومختبرة؛ لم يختبرها Amd.Ps4 على جهاز فعلي."
+      "notes": "السلاسل أعلاه من جدول التوافق في مشروع WebKitty الخارجي. لا يعني ذلك دعم GoldHEN الرسمي، ولا يثبت نجاح التشغيل على جهازك. افتح المصدر الأصلي لمراجعة التفاصيل.",
+      "host_chain": "Slopkit → Afterglow",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي.",
+      "host_chains": [
+        "Slopkit → Afterglow"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md"
     }
   ]
 }
