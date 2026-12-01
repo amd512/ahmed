@@ -61,6 +61,9 @@ for (const asset of requiredAssets) {
 const cacheVersion = sw.match(/const CACHE='([^']+)'/)?.[1];
 assert.ok(cacheVersion, 'service worker cache version missing');
 assert.ok(app.includes("const CACHE_NAME='" + cacheVersion + "'"), 'app and service worker cache versions differ');
+assert.ok(app.includes("navigator.serviceWorker.controller"), 'offline check must verify active service worker control');
+assert.ok(sw.includes("event.request.mode==='navigate'"), 'offline fallback must be limited to page navigation');
+assert.ok(sw.includes("status:503"), 'missing offline assets must return an explicit unavailable response');
 
 console.log('Amd.Ps4 validation passed');
 console.log('Firmware records: ' + firmwareVersions.length);
