@@ -883,12 +883,14 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "لم يضف Amd.Ps4 سلسلة محددة لهذا الرقم لعدم وجود توثيق مستقل دقيق له في السجل. راجع رقم النظام الفعلي ومصدر WebKitty قبل الاستنتاج.",
-      "host_chain": null,
-      "host_source": null,
-      "host_chains": [],
-      "host_source_url": null,
-      "host_test_claim": null
+      "notes": "يقع الإصدار 14.01 ضمن نطاق 14.00–14.02 الذي يدرجه جدول WebKitty لسلسلة Slopkit → Afterglow. هذا نقل لتوثيق المصدر الخارجي فقط؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي، ولا يعني توافق GoldHEN الرسمي.",
+      "host_chain": "Slopkit → Afterglow",
+      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
+      "host_chains": [
+        "Slopkit → Afterglow"
+      ],
+      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
+      "host_test_claim": "يصف مشروع WebKitty نطاق 14.00–14.02 بأنه سلسلة وظيفية ومختبرة ضمن المشروع الأصلي؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
     },
     {
       "version": "14.02",
