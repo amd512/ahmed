@@ -86,6 +86,20 @@ function populateFirmwareOptions(){
  if(current&&items.some(item=>item.version===current))select.value=current;
  firmwareCount.textContent='عرض '+items.length+' من أصل '+firmwareCatalog.firmware_versions.length+' إصداراً';
 }
+function updateHostLaunch(item){
+ const anchor=document.getElementById('open-host');
+ const info=document.getElementById('host-launch-info');
+ if(!anchor||!info)return;
+ anchor.href='https://webkitty.arabpixel.net/';
+ if(!item){
+  anchor.textContent='فتح WebKitty على PS4';
+  info.textContent='اختر إصدار النظام أولاً لعرض السلسلة المسجلة في دليل Amd.Ps4.';
+  return;
+ }
+ anchor.textContent='فتح WebKitty — Firmware '+item.version;
+ const chain=item.host_chain||'لا توجد سلسلة موثقة لهذا الإصدار في سجل Amd.Ps4.';
+ info.textContent='Firmware '+item.version+' · '+chain+' · التوافق منقول من جدول WebKitty الأصلي، ولم يجرِ اختبار مستقل على جهازك.';
+}
 function showSelectedFirmware(){
  const version=select.value;
  if(!version||!firmwareCatalog){firmwareResult.textContent='يرجى اختيار إصدار النظام أولاً.';renderFirmwareDetails(null);return;}
@@ -96,6 +110,7 @@ function showSelectedFirmware(){
  const label=firmwareLabels[item.status]||'حالة غير مصنفة';
  firmwareResult.textContent='النظام '+version+': '+label+'. هذه حالة السجل وليست اختباراً مباشراً لجهازك.';
  renderFirmwareDetails(item);
+ updateHostLaunch(item);
  renderTools(activeToolFilter);
 }
 firmwareSearch.addEventListener('input',populateFirmwareOptions);
