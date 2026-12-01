@@ -30,7 +30,7 @@ assert.ok(byVersion.get('13.52')?.host_chain?.includes('Relapse'), '13.52 Relaps
 for (const item of firmware.firmware_versions) {
   if (item.host_chain) assert.ok(item.host_source_url?.startsWith('https://github.com/ArabPixel/WebKitty/'), 'host chain must cite upstream source: ' + item.version);
 }
-assert.equal(byVersion.get('14.01')?.host_chain ?? null, null, '14.01 must not be listed as supported');
+assert.ok(byVersion.get('14.01')?.host_chain?.includes('Afterglow'), '14.01 must follow the documented 14.00–14.02 WebKitty range');
 const goldhen = tools.tools.find(item => item.id === 'goldhen');
 assert.ok(goldhen && goldhen.firmware.includes('11.00'), 'official GoldHEN compatibility must include 11.00');
 assert.ok(!goldhen.firmware.some(version => Number(version) > 11.00), 'do not infer official GoldHEN support from external host chains');
