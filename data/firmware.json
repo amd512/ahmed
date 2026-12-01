@@ -883,14 +883,12 @@
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
-      "notes": "الإصدار 14.01 غير مدرج في جدول سلاسل WebKitty الحالي بين 14.00 و14.02؛ لا تعتبره مدعوماً.",
-      "host_chain": "Slopkit → Afterglow",
-      "host_source": "WebKitty (ArabPixel) — جدول السلاسل الوظيفية والمختبرة",
-      "host_chains": [
-        "Slopkit → Afterglow"
-      ],
-      "host_source_url": "https://github.com/ArabPixel/WebKitty/blob/main/README.md",
-      "host_test_claim": "هذا توصيف المشروع الأصلي لسلسلة وظيفية ومختبرة ضمن نسخته الحالية؛ لم يجرِ Amd.Ps4 اختباراً مستقلاً على جهاز فعلي."
+      "notes": "لا توجد سلسلة موثقة بشكل مستقل لهذا الرقم في سجل Amd.Ps4. تحقق من رقم Firmware الظاهر فعلياً في إعدادات جهازك ولا تعتمد على إدخاله يدوياً.",
+      "host_chain": null,
+      "host_source": null,
+      "host_chains": [],
+      "host_source_url": null,
+      "host_test_claim": null
     },
     {
       "version": "14.02",
