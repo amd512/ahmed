@@ -1,8 +1,8 @@
 'use strict';
-const CACHE='amd-ps4-shell-v13';
+const CACHE='amd-ps4-shell-v14';
 const ASSETS=[
  './','./index.html','./style.css','./app.js','./sw.js',
- './manifest.webmanifest','./guide-11.00.html','./data/firmware.json','./data/tools.json'
+ './manifest.webmanifest','./guide-11.00.html','./404.html','./data/firmware.json','./data/tools.json'
 ];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
