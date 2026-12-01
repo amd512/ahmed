@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='amd-ps4-shell-v8';
+const CACHE_NAME='amd-ps4-shell-v9';
 const select=document.getElementById('firmware');
 const firmwareResult=document.getElementById('firmware-result');
 const firmwareDetails=document.getElementById('firmware-details');
@@ -29,7 +29,8 @@ function renderFirmwareDetails(item){
  const rows=[
   ['حالة التحقق',firmwareLabels[item.status]||'غير مصنف'],
   ['سلسلة الهوست الخارجي',item.host_chain||'لا توجد سلسلة مدرجة'],
-  ['مرجع السلسلة',item.host_source||'لا يوجد توثيق خارجي في السجل'],
+  ['مرجع السلسلة',item.host_source||'لا توجد سلسلة موثقة لهذا الإصدار'],
+  ['ملاحظة الاختبار',item.host_test_claim||'لا توجد نتيجة اختبار محلي'],
   ['مسار استغلال مسجل',item.exploit?'نعم':'لا'],
   ['حمولات مسجلة',Array.isArray(item.payloads)&&item.payloads.length?String(item.payloads.length):'لا توجد'],
   ['تخزين محلي جاهز',item.offline_ready?'مذكور في السجل — يحتاج اختباراً فعلياً':'غير جاهز']
@@ -42,6 +43,7 @@ function renderFirmwareDetails(item){
  }
  const note=document.createElement('p');note.className='detail-note';
  note.textContent=item.notes||'لا توجد ملاحظات إضافية.';firmwareDetails.append(note);
+ if(item.host_source_url){const source=document.createElement('a');source.className='source-link';source.href=item.host_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent='مراجعة جدول التوافق في المصدر الأصلي';firmwareDetails.append(source);}
 }
 async function loadFirmwareCatalog(){
  try{
