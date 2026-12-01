@@ -53,7 +53,7 @@ for (const id of requiredIds) assert.ok(html.includes('id="' + id + '"'), 'missi
 
 const requiredAssets = [
   './', './index.html', './style.css', './app.js', './sw.js',
-  './manifest.webmanifest', './data/firmware.json', './data/tools.json'
+  './manifest.webmanifest', './guide-11.00.html', './data/firmware.json', './data/tools.json'
 ];
 for (const asset of requiredAssets) {
   assert.ok(sw.includes("'" + asset + "'"), 'service worker does not precache: ' + asset);
@@ -69,10 +69,18 @@ assert.ok(app.includes("أعد تحميل الصفحة لتفعيله"), 'servic
 assert.ok(app.includes("getGoldhenCompatibility"), 'firmware details must show official GoldHEN compatibility separately');
 assert.ok(app.includes("new URLSearchParams(location.search).get('fw')"), 'firmware selection must support shareable deep links');
 assert.ok(app.includes("url.searchParams.set('fw',version)"), 'selected firmware must update the shareable URL');
-assert.ok(app.includes("amd-ps4-shell-v11"), 'app must use the new cache version');
-assert.ok(sw.includes("amd-ps4-shell-v11"), 'service worker must use the new cache version');
+assert.ok(app.includes("amd-ps4-shell-v12"), 'app must use the new cache version');
+assert.ok(sw.includes("amd-ps4-shell-v12"), 'service worker must use the new cache version');
 assert.ok(sw.includes("event.request.mode==='navigate'"), 'offline fallback must be limited to page navigation');
 assert.ok(sw.includes("status:503"), 'missing offline assets must return an explicit unavailable response');
+
+
+assert.ok(html.includes('guide-11.00.html'), 'main page must link to the 11.00 PPPwn guide');
+const pppwnGuide = read('guide-11.00.html');
+assert.ok(pppwnGuide.includes('FW=1100') && pppwnGuide.includes('--fw=1100'), '11.00 guide must use the exact PPPwn firmware target');
+assert.ok(pppwnGuide.includes('متصفح PS4 وحده لا ينفّذ PPPwn'), '11.00 guide must distinguish browser hosts from PPPwn');
+assert.ok(pppwnGuide.includes('https://github.com/SiSTR0/PPPwn/tree/goldhen'), '11.00 guide must cite SiSTR0 PPPwn source');
+assert.ok(tools.tools.some(item => item.id === 'pppwn-goldhen' && item.firmware.includes('11.00')), 'PPPwn GoldHEN reference must include 11.00');
 
 console.log('Amd.Ps4 validation passed');
 console.log('Firmware records: ' + firmwareVersions.length);
