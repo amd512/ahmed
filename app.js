@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='amd-ps4-shell-v7';
+const CACHE_NAME='amd-ps4-shell-v8';
 const select=document.getElementById('firmware');
 const firmwareResult=document.getElementById('firmware-result');
 const firmwareDetails=document.getElementById('firmware-details');
@@ -28,6 +28,8 @@ function renderFirmwareDetails(item){
  if(!item)return;
  const rows=[
   ['حالة التحقق',firmwareLabels[item.status]||'غير مصنف'],
+  ['سلسلة الهوست الخارجي',item.host_chain||'لا توجد سلسلة مدرجة'],
+  ['مرجع السلسلة',item.host_source||'لا يوجد توثيق خارجي في السجل'],
   ['مسار استغلال مسجل',item.exploit?'نعم':'لا'],
   ['حمولات مسجلة',Array.isArray(item.payloads)&&item.payloads.length?String(item.payloads.length):'لا توجد'],
   ['تخزين محلي جاهز',item.offline_ready?'مذكور في السجل — يحتاج اختباراً فعلياً':'غير جاهز']
