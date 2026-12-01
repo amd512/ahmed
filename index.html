@@ -26,6 +26,9 @@
       <div class="section-head"><div><p class="eyebrow">DEVICE SETTINGS</p><h2>إعداد الجهاز</h2></div><span class="tag">اختيار يدوي</span></div>
       <label for="firmware">إصدار نظام PS4</label>
       <p class="hint">افتح الإعدادات في جهازك واقرأ رقم إصدار النظام، ثم اختر الرقم نفسه هنا. الموقع لا يقرأ Firmware تلقائياً.</p>
+      <label for="firmware-search">البحث عن رقم النظام</label>
+      <input id="firmware-search" class="search-input" type="search" inputmode="decimal" placeholder="مثال: 9.00 أو 11.00" autocomplete="off" disabled>
+      <p class="hint" id="firmware-count" aria-live="polite">جارٍ تجهيز قائمة الأنظمة...</p>
       <select id="firmware" disabled><option value="">جارٍ تحميل سجل الإصدارات...</option></select>
       <button class="primary" id="check-button" type="button" disabled>عرض حالة الإصدار</button>
       <div class="firmware-result" id="firmware-result" aria-live="polite">سيتم عرض حالة الإصدار من سجل المشروع.</div>
