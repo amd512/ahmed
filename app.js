@@ -1,7 +1,10 @@
+'use strict';
+const CACHE_NAME='amd-ps4-shell-v7';
 const select=document.getElementById('firmware');
 const firmwareResult=document.getElementById('firmware-result');
 const firmwareDetails=document.getElementById('firmware-details');
 const offlineResult=document.getElementById('offline-result');
+const siteStatus=document.getElementById('site-status');
 const catalogPath='./data/firmware.json';
 const toolsPath='./data/tools.json';
 const coreFiles=['./','./index.html','./style.css','./app.js','./sw.js','./manifest.webmanifest',catalogPath,toolsPath];
@@ -9,30 +12,64 @@ let firmwareCatalog=null;
 let toolsCatalog=null;
 let activeToolFilter='all';
 
+const firmwareLabels={
+ verified:'تم التحقق من المصدر',
+ unsupported:'غير مدعوم وفق البيانات الحالية',
+ pending_verification:'بانتظار التحقق'
+};
+function setSiteStatus(message,kind='pending'){
+ siteStatus.replaceChildren();
+ const dot=document.createElement('i');
+ dot.className=kind==='ok'?'dot-ok':kind==='error'?'dot-error':'';
+ siteStatus.append(dot,document.createTextNode(message));
+}
 function renderFirmwareDetails(item){
-  if(!item){firmwareDetails.textContent='';return;}
-  firmwareDetails.replaceChildren();
-  const rows=[['حالة التحقق',item.status==='verified'?'تم التحقق':item.status==='unsupported'?'غير مدعوم':'بانتظار التحقق من المصدر والجهاز'],['ملف الاستغلال',item.exploit?'مسجل في بيانات المشروع':'غير مضاف'],['الحمولات',item.payloads?.length?item.payloads.length+' ملف/ملفات مسجلة':'لا توجد حمولات مسجلة'],['العمل دون إنترنت',item.offline_ready?'مسجل كجاهز — يحتاج اختباراً فعلياً':'غير جاهز']];
-  for(const [label,value] of rows){const row=document.createElement('div');row.className='detail-row';const name=document.createElement('span');const result=document.createElement('strong');name.textContent=label;result.textContent=value;row.append(name,result);firmwareDetails.append(row);}
-  const note=document.createElement('p');note.className='detail-note';note.textContent=item.notes||'لا توجد ملاحظات.';firmwareDetails.append(note);
+ firmwareDetails.replaceChildren();
+ if(!item)return;
+ const rows=[
+  ['حالة التحقق',firmwareLabels[item.status]||'غير مصنف'],
+  ['مسار استغلال مسجل',item.exploit?'نعم':'لا'],
+  ['حمولات مسجلة',Array.isArray(item.payloads)&&item.payloads.length?String(item.payloads.length):'لا توجد'],
+  ['تخزين محلي جاهز',item.offline_ready?'مذكور في السجل — يحتاج اختباراً فعلياً':'غير جاهز']
+ ];
+ for(const [label,value] of rows){
+  const row=document.createElement('div');row.className='detail-row';
+  const name=document.createElement('span');name.textContent=label;
+  const result=document.createElement('strong');result.textContent=value;
+  row.append(name,result);firmwareDetails.append(row);
+ }
+ const note=document.createElement('p');note.className='detail-note';
+ note.textContent=item.notes||'لا توجد ملاحظات إضافية.';firmwareDetails.append(note);
 }
 async function loadFirmwareCatalog(){
  try{
-  const response=await fetch(catalogPath);if(!response.ok)throw new Error('catalog unavailable');
-  firmwareCatalog=await response.json();if(!Array.isArray(firmwareCatalog.firmware_versions))throw new Error('invalid catalog');
+  const response=await fetch(catalogPath,{cache:'no-cache'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.firmware_versions))throw new Error('invalid firmware catalog');
+  firmwareCatalog=data;
   select.replaceChildren(new Option('اختر إصدار النظام',''));
-  for(const item of firmwareCatalog.firmware_versions)select.add(new Option(item.version,item.version));
+  for(const item of data.firmware_versions)select.add(new Option(item.version,item.version));
   select.disabled=false;document.getElementById('check-button').disabled=false;
   const saved=localStorage.getItem('amdps4-firmware');
-  if(saved&&firmwareCatalog.firmware_versions.some(item=>item.version===saved))select.value=saved;
-  if(select.value)showSelectedFirmware();else firmwareResult.textContent='تم تحميل سجل الإصدارات. اختر إصدار جهازك.';
- }catch(error){select.replaceChildren(new Option('تعذر تحميل سجل الإصدارات',''));firmwareResult.textContent='تعذر تحميل سجل الإصدارات. تحقق من اتصال الإنترنت ثم أعد التحميل.';}
+  if(saved&&data.firmware_versions.some(item=>item.version===saved))select.value=saved;
+  if(select.value)showSelectedFirmware();
+  else firmwareResult.textContent='تم تحميل '+data.firmware_versions.length+' إصداراً في السجل. اختر إصدار جهازك.';
+  setSiteStatus('السجل جاهز','ok');
+ }catch(error){
+  select.replaceChildren(new Option('تعذر تحميل سجل الإصدارات',''));
+  firmwareResult.textContent='تعذر تحميل سجل الإصدارات. تحقق من اتصالك أو أعد تحديث الصفحة.';
+  setSiteStatus('تعذر تحميل البيانات','error');
+ }
 }
 function showSelectedFirmware(){
- const version=select.value;if(!version||!firmwareCatalog){firmwareResult.textContent='يرجى اختيار إصدار النظام أولاً.';renderFirmwareDetails(null);return;}
- const item=firmwareCatalog.firmware_versions.find(entry=>entry.version===version);if(!item)return;
- localStorage.setItem('amdps4-firmware',version);
- firmwareResult.textContent='الإصدار '+version+' موجود في سجل المشروع، لكن التوافق لم يتم التحقق منه ولا توجد ملفات تشغيل معتمدة له حالياً.';
+ const version=select.value;
+ if(!version||!firmwareCatalog){firmwareResult.textContent='يرجى اختيار إصدار النظام أولاً.';renderFirmwareDetails(null);return;}
+ const item=firmwareCatalog.firmware_versions.find(entry=>entry.version===version);
+ if(!item)return;
+ try{localStorage.setItem('amdps4-firmware',version);}catch(error){}
+ const label=firmwareLabels[item.status]||'حالة غير مصنفة';
+ firmwareResult.textContent='النظام '+version+': '+label+'. هذه حالة السجل وليست اختباراً مباشراً لجهازك.';
  renderFirmwareDetails(item);
  renderTools(activeToolFilter);
 }
@@ -40,7 +77,13 @@ document.getElementById('check-button').addEventListener('click',showSelectedFir
 select.addEventListener('change',showSelectedFirmware);
 
 function statusLabel(status){
- const labels={official_source:'مصدر رسمي — يلزم مطابقة الإصدار',integrated_goldhen:'ميزة مدمجة في GoldHEN',legacy_verify:'مشروع قديم/تطويري — تحقق مطلوب',external_project:'مشروع خارجي — تحقق من ملفات جهازك',source_pending:'المصدر والنسخة قيد التحقق'};
+ const labels={
+  official_source:'مصدر رسمي — تحقق من النسخة',
+  integrated_goldhen:'ميزة ضمن GoldHEN',
+  legacy_verify:'مشروع قديم/تطويري',
+  external_project:'مشروع خارجي',
+  source_pending:'المصدر قيد التحقق'
+ };
  return labels[status]||'قيد التحقق';
 }
 function renderTools(filter='all'){
@@ -48,9 +91,19 @@ function renderTools(filter='all'){
  const list=document.getElementById('tools-list');list.replaceChildren();
  if(!toolsCatalog){list.textContent='تعذر تحميل دليل الأدوات.';return;}
  const selected=select.value;
- const compatibleOnly=document.getElementById('compatible-only')?.checked===true;
- const items=toolsCatalog.tools.filter(item=>(filter==='all'||item.category===filter)&&(!compatibleOnly||(selected&&item.firmware?.includes(selected))));
- if(items.length===0){list.textContent=compatibleOnly?'لا توجد أداة في السجل تذكر هذا الإصدار صراحةً. هذا لا يعني عدم وجود دعم؛ راجع المصادر الأصلية.':'لا توجد عناصر في هذا التصنيف.';return;}
+ const compatibleOnly=document.getElementById('compatible-only').checked;
+ const query=document.getElementById('tools-search').value.trim().toLocaleLowerCase();
+ const items=toolsCatalog.tools.filter(item=>{
+  const text=[item.name,item.category,item.description,item.note].join(' ').toLocaleLowerCase();
+  return (filter==='all'||item.category===filter)
+   &&(!compatibleOnly||(selected&&Array.isArray(item.firmware)&&item.firmware.includes(selected)))
+   &&(!query||text.includes(query));
+ });
+ document.getElementById('tools-count').textContent=items.length+' أداة';
+ if(items.length===0){
+  list.textContent=compatibleOnly?'لا توجد أداة في السجل تذكر هذا الإصدار صراحةً؛ لا تستنتج من ذلك عدم وجود دعم.':'لا توجد نتائج مطابقة.';
+  return;
+ }
  for(const item of items){
   const card=document.createElement('article');card.className='tool-card';
   const head=document.createElement('div');head.className='tool-head';
@@ -59,39 +112,77 @@ function renderTools(filter='all'){
   head.append(title,badge);
   const category=document.createElement('p');category.className='tool-category';category.textContent=item.category;
   const description=document.createElement('p');description.textContent=item.description;
-  const note=document.createElement('p');note.className='detail-note';note.textContent=item.note;
+  const note=document.createElement('p');note.className='detail-note';note.textContent=item.note||'راجع المصدر الأصلي قبل الاستخدام.';
   card.append(head,category,description,note);
-  if(item.firmware?.length){const versions=document.createElement('p');versions.className='tool-versions';versions.textContent='إصدارات مذكورة في المصدر: '+item.firmware.join('، ');card.append(versions);}
-  if(item.release_url){const rel=document.createElement('a');rel.className='source-link';rel.href=item.release_url;rel.target='_blank';rel.rel='noopener noreferrer';rel.textContent='إصدار GoldHEN التجريبي 2.4b18.14';card.append(rel);}
-  if(item.official_releases){const official=document.createElement('a');official.className='source-link';official.href=item.official_releases;official.target='_blank';official.rel='noopener noreferrer';official.textContent='صفحة إصدارات GitHub';card.append(official);}
-  if(item.url){const link=document.createElement('a');link.className='source-link';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح مصدر المطور';card.append(link);}
-  else{const pending=document.createElement('span');pending.className='source-pending';pending.textContent='لم يعتمد رابط المصدر بعد';card.append(pending);}
+  if(Array.isArray(item.firmware)&&item.firmware.length){
+   const versions=document.createElement('p');versions.className='tool-versions';
+   versions.textContent='إصدارات مذكورة في بيانات المصدر: '+item.firmware.join('، ');card.append(versions);
+  }
+  if(item.release_url){
+   const rel=document.createElement('a');rel.className='source-link';rel.href=item.release_url;rel.target='_blank';rel.rel='noopener noreferrer';
+   rel.textContent='إصدارات المشروع المجتمعي';card.append(rel);
+  }
+  if(item.official_releases){
+   const official=document.createElement('a');official.className='source-link';official.href=item.official_releases;official.target='_blank';official.rel='noopener noreferrer';
+   official.textContent='إصدارات المصدر الرسمي';card.append(official);
+  }
+  if(item.url){
+   const link=document.createElement('a');link.className='source-link';link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent='فتح مستودع المطور';card.append(link);
+  }else{
+   const pending=document.createElement('span');pending.className='source-pending';pending.textContent='لم يعتمد رابط مصدر موثوق بعد';card.append(pending);
+  }
   list.append(card);
  }
 }
 async function loadToolsCatalog(){
  const notice=document.getElementById('tools-notice');
  try{
-  const response=await fetch(toolsPath);if(!response.ok)throw new Error('tools unavailable');
-  toolsCatalog=await response.json();renderTools();
+  const response=await fetch(toolsPath,{cache:'no-cache'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  toolsCatalog=await response.json();
+  if(!Array.isArray(toolsCatalog.tools))throw new Error('invalid tools catalog');
+  renderTools();
   notice.textContent=toolsCatalog.notice||'تحقق من التوافق قبل الاستخدام.';
- }catch(error){document.getElementById('tools-list').textContent='تعذر تحميل دليل الأدوات. أعد تحميل الصفحة مع الإنترنت.';}
+ }catch(error){
+  document.getElementById('tools-list').textContent='تعذر تحميل دليل الأدوات. أعد تحميل الصفحة مع الإنترنت.';
+  notice.textContent='تعذر قراءة ملف البيانات.';
+ }
 }
 document.getElementById('compatible-only').addEventListener('change',()=>renderTools(activeToolFilter));
+document.getElementById('tools-search').addEventListener('input',()=>renderTools(activeToolFilter));
 document.getElementById('tool-filters').addEventListener('click',event=>{
  const button=event.target.closest('button[data-filter]');if(!button)return;
  document.querySelectorAll('.filter').forEach(item=>item.classList.toggle('active',item===button));
  renderTools(button.dataset.filter);
 });
 async function checkLocalFiles(){
- if(!('caches'in window)){offlineResult.textContent='المتصفح لا يدعم فحص التخزين المحلي عبر Cache API.';return;}
+ if(!('caches'in window)){offlineResult.textContent='هذا المتصفح لا يتيح Cache API؛ لا يمكن تأكيد التخزين المحلي من هنا.';return;}
  try{
-  const cache=await caches.open('amd-ps4-shell-v6');const missing=[];
-  for(const file of coreFiles)if(!await cache.match(new URL(file,document.baseURI).href))missing.push(file);
-  offlineResult.textContent=missing.length===0?'ملفات الواجهة وسجلات الأدوات موجودة في التخزين المحلي. افصل الإنترنت واختبر فتح الصفحة للتأكد عملياً.':'لم يكتمل التخزين المحلي. الملفات الناقصة: '+missing.join('، ');
+  const cache=await caches.open(CACHE_NAME);const missing=[];
+  for(const file of coreFiles){
+   const url=new URL(file,document.baseURI).href;
+   if(!await cache.match(url))missing.push(file);
+  }
+  offlineResult.textContent=missing.length===0
+   ?'اكتمل وجود ملفات الواجهة والسجلات في التخزين المحلي. افصل الإنترنت وأعد فتح الموقع لاختبار العمل الفعلي.'
+   :'التخزين غير مكتمل. الملفات غير الموجودة: '+missing.join('، ');
  }catch(error){offlineResult.textContent='تعذر فحص التخزين المحلي. أعد تحميل الصفحة وحاول مرة أخرى.';}
 }
 document.getElementById('check-offline').addEventListener('click',checkLocalFiles);
+document.getElementById('update-cache').addEventListener('click',async()=>{
+ offlineResult.textContent='جارٍ طلب تحديث ملفات الموقع...';
+ if(!('serviceWorker'in navigator)){offlineResult.textContent='هذا المتصفح لا يدعم تحديث Service Worker.';return;}
+ try{
+  const registration=await navigator.serviceWorker.register('./sw.js');
+  await registration.update();
+  offlineResult.textContent='تم طلب التحديث. أعد تحميل الصفحة بعد لحظات، ثم افحص الملفات المخزنة.';
+ }catch(error){offlineResult.textContent='تعذر تحديث التخزين. تحقق من الاتصال ثم أعد المحاولة.';}
+});
 loadFirmwareCatalog();
 loadToolsCatalog();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{offlineResult.textContent='تعذر تسجيل خدمة التخزين المحلي في هذا المتصفح.';}));
+if('serviceWorker'in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>setSiteStatus('التخزين المحلي مفعّل','ok')).catch(()=>setSiteStatus('التخزين المحلي غير متاح','error')));
+}else{
+ setSiteStatus('التصفح متاح — التخزين غير مدعوم','pending');
+}
