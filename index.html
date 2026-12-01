@@ -18,8 +18,8 @@
     <section class="hero">
       <p class="eyebrow">PLAYSTATION 4 · OFFLINE HOST</p>
       <h1>هوست <span class="accent">Amd.Ps4</span></h1>
-      <p class="lead">واجهة عربية موحّدة لمشروع أدوات PS4، مصممة لتكون خفيفة وقابلة للتشغيل دون إنترنت بعد تجهيز ملفاتها.</p>
-      <div class="notice"><strong>تنبيه مهم:</strong> هذه نسخة تطويرية. لا توجد حالياً ملفات استغلال أو Payloads مضافة أو معتمدة. إدراج إصدار في القائمة لا يعني أنه مدعوم أو قابل للتشغيل.</div>
+      <p class="lead">واجهة عربية موحّدة لأدوات PS4، مع سجل إصدارات ودليل للمشاريع والحمولات.</p>
+      <div class="notice"><strong>تنبيه مهم:</strong> هذه نسخة تنظيمية تجريبية. لا يتم تنزيل أو تشغيل أي Payload تلقائياً. يجب التحقق من مصدر الملف وتوافقه مع إصدار النظام وطراز الجهاز قبل استخدامه.</div>
     </section>
 
     <section class="panel">
@@ -32,21 +32,37 @@
     </section>
 
     <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">TOOLS LIBRARY</p><h2>مكتبة الأدوات والحمولات</h2></div><span class="tag">دليل المصادر</span></div>
+      <p>اختر أداة لعرض وظيفتها ومصدرها وحالة التحقق. الروابط تفتح مستودعات المطورين الأصلية.</p>
+      <div class="tool-filters" id="tool-filters" aria-label="تصفية الأدوات">
+        <button type="button" class="filter active" data-filter="all">الكل</button>
+        <button type="button" class="filter" data-filter="Homebrew Enabler">GoldHEN</button>
+        <button type="button" class="filter" data-filter="نقل الملفات">FTP</button>
+        <button type="button" class="filter" data-filter="تحميل الحمولات">BinLoader</button>
+        <button type="button" class="filter" data-filter="بيئة مطورين">Mira</button>
+        <button type="button" class="filter" data-filter="تشغيل Linux">Linux</button>
+        <button type="button" class="filter" data-filter="أدوات المطور">WebRTE</button>
+      </div>
+      <div id="tools-list" class="tools-list" aria-live="polite">جارٍ تحميل دليل الأدوات...</div>
+      <div class="firmware-result" id="tools-notice"></div>
+    </section>
+
+    <section class="panel">
       <div class="section-head"><div><p class="eyebrow">LOCAL STORAGE</p><h2>حالة العمل دون إنترنت</h2></div><span class="tag">فحص الواجهة</span></div>
-      <p>يفحص هذا القسم ملفات الموقع وسجل إصدارات النظام المخزنة محلياً فقط، ولا يفحص وجود استغلال أو حمولة لجهاز PS4.</p>
+      <p>يفحص هذا القسم ملفات الموقع وسجلاته المخزنة محلياً فقط، ولا يفحص وجود استغلال أو حمولة على جهاز PS4.</p>
       <button class="primary" id="check-offline" type="button">فحص ملفات الواجهة</button>
       <div class="firmware-result" id="offline-result" aria-live="polite">اضغط فحص لمعرفة حالة التخزين المحلي.</div>
     </section>
 
     <section class="grid">
-      <article class="mini-card"><span class="icon">◈</span><h3>واجهة خفيفة</h3><p>تصميم متوافق مع متصفح PS4 وشاشات الهاتف.</p></article>
-      <article class="mini-card"><span class="icon">▣</span><h3>وضع دون إنترنت</h3><p>تخزين ملفات الواجهة وسجل الإصدارات بعد أول زيارة.</p></article>
-      <article class="mini-card"><span class="icon">＋</span><h3>تحديثات منظمة</h3><p>سجل مركزي لتوثيق التوافق ومصادر الملفات قبل تفعيلها.</p></article>
+      <article class="mini-card"><span class="icon">◈</span><h3>واجهة خفيفة</h3><p>تصميم متوافق مع الهاتف ومتصفح PS4.</p></article>
+      <article class="mini-card"><span class="icon">▣</span><h3>وضع دون إنترنت</h3><p>تخزين ملفات الواجهة وسجلات الأدوات بعد أول زيارة.</p></article>
+      <article class="mini-card"><span class="icon">＋</span><h3>مصادر موثوقة</h3><p>روابط للمستودعات الأصلية مع توضيح حالة التحقق.</p></article>
     </section>
 
     <section class="panel steps">
       <p class="eyebrow">GETTING STARTED</p><h2>طريقة الاستخدام</h2>
-      <ol><li>افتح صفحة الهوست مع اتصال الإنترنت أول مرة.</li><li>اختر إصدار نظام جهازك واضغط فحص الحالة.</li><li>نفّذ فحص ملفات الواجهة للتأكد من التخزين المحلي.</li><li>لا تشغّل أي ملف أو حمولة قبل التحقق من مصدرها وتوافقها.</li></ol>
+      <ol><li>افتح الموقع مع الإنترنت أول مرة لتحميل ملفات الواجهة والسجلات.</li><li>اختر إصدار نظام جهازك واقرأ حالة التحقق.</li><li>افتح دليل الأداة وانتقل إلى مصدر المطور الأصلي.</li><li>لا تشغّل ملفاً قبل التحقق من الإصدار والطراز والمتطلبات.</li></ol>
     </section>
   </main>
   <footer><span>Amd.Ps4</span><span>مشروع مجتمعي تجريبي · لا يتبع Sony</span></footer>
