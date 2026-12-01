@@ -19,8 +19,9 @@
       <p class="eyebrow">PLAYSTATION 4 · OFFLINE HOST</p>
       <h1>هوست <span class="accent">Amd.Ps4</span></h1>
       <p class="lead">واجهة عربية موحّدة لمشروع أدوات PS4، مصممة لتكون خفيفة وقابلة للتشغيل دون إنترنت بعد تجهيز ملفاتها.</p>
-      <div class="notice"><strong>تنبيه:</strong> هذه النسخة هي الهيكل الأولي فقط. لم تتم إضافة ملفات الاستغلال أو الحمولة (Payloads) بعد، لذلك لا تشغّل أي خيار على جهازك حالياً.</div>
+      <div class="notice"><strong>تنبيه مهم:</strong> هذه نسخة واجهة وتجربة فقط. لم تتم إضافة أو اعتماد أي ملفات استغلال أو Payloads، ولا يعني ظهور إصدار في القائمة أنه مدعوم أو قابل للتشغيل.</div>
     </section>
+
     <section class="panel">
       <div class="section-head"><div><p class="eyebrow">DEVICE SETTINGS</p><h2>إعداد الجهاز</h2></div><span class="tag">قيد التطوير</span></div>
       <label for="firmware">إصدار نظام PS4</label>
@@ -34,17 +35,26 @@
         <option>11.00</option><option>11.02</option><option>11.50</option><option>11.52</option>
         <option>12.00</option><option>12.02</option><option>12.50</option><option>12.52</option>
       </select>
-      <div class="firmware-result" id="firmware-result" aria-live="polite">اختر إصدار النظام لعرض حالة الدعم عند توفر ملفات موثوقة.</div>
+      <div class="firmware-result" id="firmware-result" aria-live="polite">اختر إصدار النظام لعرض حالة تسجيله في قائمة المشروع. التوافق غير معتمد حالياً.</div>
       <button class="primary" id="check-button" type="button">فحص حالة الإصدار</button>
     </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">LOCAL STORAGE</p><h2>حالة العمل دون إنترنت</h2></div><span class="tag">فحص الواجهة</span></div>
+      <p>يفحص هذا القسم ملفات الموقع الأساسية المخزنة محلياً فقط، ولا يفحص وجود استغلال أو حمولة لجهاز PS4.</p>
+      <button class="primary" id="check-offline" type="button">فحص ملفات الواجهة</button>
+      <div class="firmware-result" id="offline-result" aria-live="polite">اضغط فحص لمعرفة حالة التخزين المحلي.</div>
+    </section>
+
     <section class="grid">
       <article class="mini-card"><span class="icon">◈</span><h3>واجهة خفيفة</h3><p>تصميم متوافق مع متصفح PS4 وشاشات الهاتف.</p></article>
-      <article class="mini-card"><span class="icon">▣</span><h3>وضع دون إنترنت</h3><p>تهيئة التخزين المؤقت للواجهة بعد أول زيارة.</p></article>
-      <article class="mini-card"><span class="icon">＋</span><h3>تحديثات منظمة</h3><p>إضافة الملفات والتحقق من توافقها قبل تفعيلها.</p></article>
+      <article class="mini-card"><span class="icon">▣</span><h3>وضع دون إنترنت</h3><p>تخزين ملفات الواجهة بعد أول زيارة ناجحة.</p></article>
+      <article class="mini-card"><span class="icon">＋</span><h3>تحديثات منظمة</h3><p>لن يتم تفعيل أي وظيفة قبل التحقق من مصدرها وتوافقها.</p></article>
     </section>
+
     <section class="panel steps">
       <p class="eyebrow">GETTING STARTED</p><h2>طريقة الاستخدام لاحقاً</h2>
-      <ol><li>افتح صفحة الهوست من متصفح PS4.</li><li>اتصل بالإنترنت أول مرة حتى تُحمّل ملفات الواجهة.</li><li>بعد تجهيز ملفات وضع عدم الاتصال، يمكن فتح الواجهة دون إنترنت.</li><li>لا تثبّت تحديثاً للنظام ولا تشغّل ملفات غير موثوقة.</li></ol>
+      <ol><li>افتح صفحة الهوست من متصفح PS4.</li><li>اتصل بالإنترنت أول مرة حتى تُحمّل ملفات الواجهة.</li><li>نفّذ فحص ملفات الواجهة للتأكد من تخزين الملفات الأساسية.</li><li>لا تعتبر أي إصدار مدعوماً قبل نشر ملفات موثوقة ومختبرة له.</li></ol>
     </section>
   </main>
   <footer><span>Amd.Ps4</span><span>مشروع مجتمعي تجريبي · لا يتبع Sony</span></footer>
