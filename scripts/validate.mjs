@@ -72,14 +72,16 @@ assert.ok(app.includes("navigator.serviceWorker.controller"), 'offline check mus
 assert.ok(app.includes("populateFirmwareOptions"), 'firmware catalog must support searchable filtering');
 assert.ok(app.includes("firmwareSearch.addEventListener('input'"), 'firmware search must update the version list');
 assert.ok(html.includes('id="firmware-search"'), 'firmware search input must exist in the interface');
+assert.ok(html.includes('id="start-button"'), 'guided start button must exist in the interface');
+assert.ok(app.includes("document.getElementById('start-button').addEventListener('click'"), 'guided start button must open firmware selection');
 assert.ok(app.includes("أعد تحميل الصفحة لتفعيله"), 'service worker status must not claim control before it is active');
 assert.ok(app.includes("updateHostLaunch(item)"), 'selected firmware must update the PS4 host launch panel');
 assert.ok(app.includes("https://webkitty.arabpixel.net/"), 'host launch panel must use the upstream WebKitty host');
 assert.ok(app.includes("getGoldhenCompatibility"), 'firmware details must show official GoldHEN compatibility separately');
 assert.ok(app.includes("new URLSearchParams(location.search).get('fw')"), 'firmware selection must support shareable deep links');
 assert.ok(app.includes("url.searchParams.set('fw',version)"), 'selected firmware must update the shareable URL');
-assert.ok(app.includes("amd-ps4-shell-v12"), 'app must use the new cache version');
-assert.ok(sw.includes("amd-ps4-shell-v12"), 'service worker must use the new cache version');
+assert.ok(app.includes("amd-ps4-shell-v13"), 'app must use the new cache version');
+assert.ok(sw.includes("amd-ps4-shell-v13"), 'service worker must use the new cache version');
 assert.ok(sw.includes("event.request.mode==='navigate'"), 'offline fallback must be limited to page navigation');
 assert.ok(sw.includes("status:503"), 'missing offline assets must return an explicit unavailable response');
 
