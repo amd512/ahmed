@@ -1,0 +1,55 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const read = (path) => fs.readFileSync(path, 'utf8');
+const firmware = JSON.parse(read('data/firmware.json'));
+const tools = JSON.parse(read('data/tools.json'));
+const manifest = JSON.parse(read('manifest.webmanifest'));
+const html = read('index.html');
+const app = read('app.js');
+const sw = read('sw.js');
+
+assert.ok(Array.isArray(firmware.firmware_versions), 'firmware_versions must be an array');
+assert.ok(Array.isArray(tools.tools), 'tools must be an array');
+assert.ok(manifest.name && manifest.start_url, 'web manifest is missing required fields');
+
+const firmwareVersions = firmware.firmware_versions.map(item => item.version);
+assert.equal(new Set(firmwareVersions).size, firmwareVersions.length, 'duplicate firmware version');
+for (const item of firmware.firmware_versions) {
+  assert.match(item.version, /^\d+\.\d{2}$/, 'invalid firmware version: ' + item.version);
+  assert.ok(['verified', 'pending_verification', 'unsupported'].includes(item.status), 'invalid firmware status: ' + item.version);
+  assert.ok(Array.isArray(item.payloads), 'payloads must be an array: ' + item.version);
+  assert.equal(typeof item.offline_ready, 'boolean', 'offline_ready must be boolean: ' + item.version);
+}
+
+const toolIds = tools.tools.map(item => item.id);
+assert.equal(new Set(toolIds).size, toolIds.length, 'duplicate tool id');
+for (const item of tools.tools) {
+  assert.ok(item.name && item.category && item.description, 'tool is missing display fields: ' + item.id);
+  for (const key of ['url', 'release_url', 'official_releases']) {
+    if (item[key]) assert.equal(new URL(item[key]).protocol, 'https:', key + ' must use HTTPS: ' + item.id);
+  }
+}
+
+const requiredIds = [
+  'site-status', 'firmware', 'check-button', 'firmware-result', 'firmware-details',
+  'tools-search', 'compatible-only', 'tool-filters', 'tools-list', 'tools-count',
+  'tools-notice', 'check-offline', 'update-cache', 'offline-result'
+];
+for (const id of requiredIds) assert.ok(html.includes('id="' + id + '"'), 'missing HTML element: ' + id);
+
+const requiredAssets = [
+  './', './index.html', './style.css', './app.js', './sw.js',
+  './manifest.webmanifest', './data/firmware.json', './data/tools.json'
+];
+for (const asset of requiredAssets) {
+  assert.ok(sw.includes("'" + asset + "'"), 'service worker does not precache: ' + asset);
+}
+const cacheVersion = sw.match(/const CACHE='([^']+)'/)?.[1];
+assert.ok(cacheVersion, 'service worker cache version missing');
+assert.ok(app.includes("const CACHE_NAME='" + cacheVersion + "'"), 'app and service worker cache versions differ');
+
+console.log('Amd.Ps4 validation passed');
+console.log('Firmware records: ' + firmwareVersions.length);
+console.log('Tool records: ' + toolIds.length);
+console.log('Precached assets: ' + requiredAssets.length);
