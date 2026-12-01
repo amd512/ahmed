@@ -24,7 +24,7 @@
       ],
       "note": "GoldHEN الرسمي v2.4b18 منفصل عن سلاسل الاستغلال في WebKitty. لا تثبّت ملفاً غير رسمي على أساس تشابه رقم الإصدار أو اسم الحزمة.",
       "release_url": "https://github.com/patnawa/GoldhenPS4/releases",
-      "official_releases": "https://github.com/GoldHEN/GoldHEN/releases"
+      "official_releases": "https://github.com/GoldHEN/GoldHEN/releases/tag/2.4b18"
     },
     {
       "id": "pppwn-goldhen",
@@ -60,7 +60,7 @@
       ],
       "note": "PPPwn لا يعمل من متصفح PS4؛ اتبع دليل 11.00 في Amd.Ps4 واستخدم ملفات Stage 2 وGoldHEN من مصادر المطورين الأصلية.",
       "release_url": "https://github.com/SiSTR0/PPPwn/tree/goldhen",
-      "official_releases": "https://github.com/GoldHEN/GoldHEN/releases"
+      "official_releases": "https://github.com/GoldHEN/GoldHEN/releases/tag/2.4b18"
     },
     {
       "id": "ftp",
