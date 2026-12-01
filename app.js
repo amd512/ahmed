@@ -84,7 +84,7 @@ document.getElementById('tool-filters').addEventListener('click',event=>{
 async function checkLocalFiles(){
  if(!('caches'in window)){offlineResult.textContent='المتصفح لا يدعم فحص التخزين المحلي عبر Cache API.';return;}
  try{
-  const cache=await caches.open('amd-ps4-shell-v4');const missing=[];
+  const cache=await caches.open('amd-ps4-shell-v5');const missing=[];
   for(const file of coreFiles)if(!await cache.match(new URL(file,document.baseURI).href))missing.push(file);
   offlineResult.textContent=missing.length===0?'ملفات الواجهة وسجلات الأدوات موجودة في التخزين المحلي. افصل الإنترنت واختبر فتح الصفحة للتأكد عملياً.':'لم يكتمل التخزين المحلي. الملفات الناقصة: '+missing.join('، ');
  }catch(error){offlineResult.textContent='تعذر فحص التخزين المحلي. أعد تحميل الصفحة وحاول مرة أخرى.';}
