@@ -22,6 +22,13 @@ for (const item of firmware.firmware_versions) {
   assert.equal(typeof item.offline_ready, 'boolean', 'offline_ready must be boolean: ' + item.version);
 }
 
+const byVersion = new Map(firmware.firmware_versions.map(item => [item.version, item]));
+assert.ok(byVersion.get('14.02')?.host_chain?.includes('Afterglow'), '14.02 host chain must be documented');
+assert.equal(byVersion.get('14.01')?.host_chain ?? null, null, '14.01 must not be listed as supported');
+const goldhen = tools.tools.find(item => item.id === 'goldhen');
+assert.ok(goldhen && goldhen.firmware.includes('11.00'), 'official GoldHEN compatibility must include 11.00');
+assert.ok(!goldhen.firmware.some(version => Number(version) > 11.00), 'do not infer official GoldHEN support from external host chains');
+
 const toolIds = tools.tools.map(item => item.id);
 assert.equal(new Set(toolIds).size, toolIds.length, 'duplicate tool id');
 for (const item of tools.tools) {
