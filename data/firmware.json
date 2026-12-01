@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "project": "Amd.Ps4",
+  "notice": "وجود الإصدار في القائمة لا يعني دعمه. لا توجد ملفات تشغيل معتمدة ضمن هذا السجل حالياً.",
+  "firmware_versions": [
+    {
+      "version": "5.05",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "6.72",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "7.02",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "7.50",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "7.51",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "7.55",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "8.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "8.03",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "8.50",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "9.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "9.03",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "9.04",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "9.50",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "9.51",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "9.60",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "10.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "10.01",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "10.50",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "10.70",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "10.71",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "11.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "11.02",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "11.50",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "11.52",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "12.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "12.02",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "12.50",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "12.52",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    }
+  ]
+}
