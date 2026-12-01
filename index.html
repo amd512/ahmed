@@ -25,6 +25,7 @@
     <section class="panel">
       <div class="section-head"><div><p class="eyebrow">DEVICE SETTINGS</p><h2>إعداد الجهاز</h2></div><span class="tag">قيد التطوير</span></div>
       <label for="firmware">إصدار نظام PS4</label>
+      <p class="hint">ملاحظة: المتصفح لا يستطيع قراءة إصدار النظام تلقائياً؛ اختره يدوياً من القائمة.</p>
       <select id="firmware" disabled><option value="">جارٍ تحميل قائمة الإصدارات...</option></select>
       <button class="primary" id="check-button" type="button" disabled>فحص حالة الإصدار</button>
       <div class="firmware-result" id="firmware-result" aria-live="polite">سيتم عرض حالة الإصدار من سجل المشروع.</div>
@@ -34,6 +35,7 @@
     <section class="panel">
       <div class="section-head"><div><p class="eyebrow">TOOLS LIBRARY</p><h2>مكتبة الأدوات والحمولات</h2></div><span class="tag">دليل المصادر</span></div>
       <p>اختر أداة لعرض وظيفتها ومصدرها وحالة التحقق. الروابط تفتح مستودعات المطورين الأصلية.</p>
+      <label class="compat-toggle"><input type="checkbox" id="compatible-only"> عرض الأدوات التي تذكر هذا الإصدار فقط</label>
       <div class="tool-filters" id="tool-filters" aria-label="تصفية الأدوات">
         <button type="button" class="filter active" data-filter="all">الكل</button>
         <button type="button" class="filter" data-filter="Homebrew Enabler">GoldHEN</button>
@@ -42,6 +44,8 @@
         <button type="button" class="filter" data-filter="بيئة مطورين">Mira</button>
         <button type="button" class="filter" data-filter="تشغيل Linux">Linux</button>
         <button type="button" class="filter" data-filter="أدوات المطور">WebRTE</button>
+        <button type="button" class="filter" data-filter="إدارة النظام">webMAN MOD</button>
+        <button type="button" class="filter" data-filter="إدارة الحفظ">Apollo</button>
       </div>
       <div id="tools-list" class="tools-list" aria-live="polite">جارٍ تحميل دليل الأدوات...</div>
       <div class="firmware-result" id="tools-notice"></div>
