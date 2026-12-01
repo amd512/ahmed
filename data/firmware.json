@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Amd.Ps4",
-  "notice": "وجود الإصدار في القائمة لا يعني دعمه. لا توجد ملفات تشغيل معتمدة ضمن هذا السجل حالياً.",
+  "notice": "السجل يشمل إصدارات PS4 المعروفة حتى 14.02، لكنه لا يثبت قابلية كل إصدار للاستغلال. نطاقات المضيفات المجتمعية ليست ضماناً للتشغيل على جهازك. لا توجد حمولات تنفيذية مدمجة هنا.",
   "firmware_versions": [
     {
       "version": "5.05",
@@ -12,12 +12,36 @@
       "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
     },
     {
+      "version": "5.07",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
       "version": "6.72",
       "status": "pending_verification",
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
       "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "7.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
+      "version": "7.01",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
     },
     {
       "version": "7.02",
@@ -60,6 +84,14 @@
       "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
     },
     {
+      "version": "8.01",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
       "version": "8.03",
       "status": "pending_verification",
       "exploit": null,
@@ -74,6 +106,14 @@
       "payloads": [],
       "offline_ready": false,
       "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "8.52",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
     },
     {
       "version": "9.00",
@@ -140,12 +180,28 @@
       "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
     },
     {
+      "version": "10.02",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
       "version": "10.50",
       "status": "pending_verification",
       "exploit": null,
       "payloads": [],
       "offline_ready": false,
       "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "10.60",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
     },
     {
       "version": "10.70",
@@ -188,6 +244,14 @@
       "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
     },
     {
+      "version": "11.51",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
       "version": "11.52",
       "status": "pending_verification",
       "exploit": null,
@@ -226,6 +290,70 @@
       "payloads": [],
       "offline_ready": false,
       "notes": "لم تتم إضافة ملفات أو اعتماد توافق هذا الإصدار بعد."
+    },
+    {
+      "version": "13.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
+      "version": "13.02",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
+      "version": "13.04",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
+      "version": "13.50",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
+      "version": "13.52",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
+      "version": "14.00",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
+      "version": "14.01",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
+    },
+    {
+      "version": "14.02",
+      "status": "pending_verification",
+      "exploit": null,
+      "payloads": [],
+      "offline_ready": false,
+      "notes": "أُدرج هذا الإصدار في سجل النطاقات التي تذكرها مشاريع المجتمع؛ لم يتم التحقق من مسار الاستغلال أو تشغيله على جهاز فعلي ضمن Amd.Ps4."
     }
   ]
 }
