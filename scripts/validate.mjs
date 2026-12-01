@@ -62,6 +62,10 @@ const cacheVersion = sw.match(/const CACHE='([^']+)'/)?.[1];
 assert.ok(cacheVersion, 'service worker cache version missing');
 assert.ok(app.includes("const CACHE_NAME='" + cacheVersion + "'"), 'app and service worker cache versions differ');
 assert.ok(app.includes("navigator.serviceWorker.controller"), 'offline check must verify active service worker control');
+assert.ok(app.includes("populateFirmwareOptions"), 'firmware catalog must support searchable filtering');
+assert.ok(app.includes("firmwareSearch.addEventListener('input'"), 'firmware search must update the version list');
+assert.ok(html.includes('id="firmware-search"'), 'firmware search input must exist in the interface');
+assert.ok(app.includes("أعد تحميل الصفحة لتفعيله"), 'service worker status must not claim control before it is active');
 assert.ok(sw.includes("event.request.mode==='navigate'"), 'offline fallback must be limited to page navigation');
 assert.ok(sw.includes("status:503"), 'missing offline assets must return an explicit unavailable response');
 
