@@ -1,6 +1,8 @@
 'use strict';
 const CACHE_NAME='amd-ps4-shell-v10';
 const select=document.getElementById('firmware');
+const firmwareSearch=document.getElementById('firmware-search');
+const firmwareCount=document.getElementById('firmware-count');
 const firmwareResult=document.getElementById('firmware-result');
 const firmwareDetails=document.getElementById('firmware-details');
 const offlineResult=document.getElementById('offline-result');
@@ -52,9 +54,8 @@ async function loadFirmwareCatalog(){
   const data=await response.json();
   if(!Array.isArray(data.firmware_versions))throw new Error('invalid firmware catalog');
   firmwareCatalog=data;
-  select.replaceChildren(new Option('اختر إصدار النظام',''));
-  for(const item of data.firmware_versions)select.add(new Option(item.version,item.version));
-  select.disabled=false;document.getElementById('check-button').disabled=false;
+  populateFirmwareOptions();
+  select.disabled=false;firmwareSearch.disabled=false;document.getElementById('check-button').disabled=false;
   const saved=localStorage.getItem('amdps4-firmware');
   if(saved&&data.firmware_versions.some(item=>item.version===saved))select.value=saved;
   if(select.value)showSelectedFirmware();
@@ -65,6 +66,15 @@ async function loadFirmwareCatalog(){
   firmwareResult.textContent='تعذر تحميل سجل الإصدارات. تحقق من اتصالك أو أعد تحديث الصفحة.';
   setSiteStatus('تعذر تحميل البيانات','error');
  }
+}
+function populateFirmwareOptions(){
+ const query=firmwareSearch.value.trim().toLocaleLowerCase();
+ const current=select.value;
+ const items=firmwareCatalog.firmware_versions.filter(item=>item.version.toLocaleLowerCase().includes(query));
+ select.replaceChildren(new Option(items.length?'اختر إصدار النظام':'لا توجد نتائج مطابقة',''));
+ for(const item of items)select.add(new Option(item.version,item.version));
+ if(current&&items.some(item=>item.version===current))select.value=current;
+ firmwareCount.textContent='عرض '+items.length+' من أصل '+firmwareCatalog.firmware_versions.length+' إصداراً';
 }
 function showSelectedFirmware(){
  const version=select.value;
@@ -77,6 +87,7 @@ function showSelectedFirmware(){
  renderFirmwareDetails(item);
  renderTools(activeToolFilter);
 }
+firmwareSearch.addEventListener('input',populateFirmwareOptions);
 document.getElementById('check-button').addEventListener('click',showSelectedFirmware);
 select.addEventListener('change',showSelectedFirmware);
 
@@ -192,7 +203,11 @@ document.getElementById('update-cache').addEventListener('click',async()=>{
 loadFirmwareCatalog();
 loadToolsCatalog();
 if('serviceWorker'in navigator){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>setSiteStatus('التخزين المحلي مفعّل','ok')).catch(()=>setSiteStatus('التخزين المحلي غير متاح','error')));
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(registration=>{
+  const active=Boolean(navigator.serviceWorker.controller);
+  setSiteStatus(active?'التخزين المحلي يتحكم بالصفحة':'تم تسجيل التخزين — أعد تحميل الصفحة لتفعيله',active?'ok':'pending');
+  navigator.serviceWorker.addEventListener('controllerchange',()=>setSiteStatus('التخزين المحلي يتحكم بالصفحة','ok'),{once:true});
+ }).catch(()=>setSiteStatus('التخزين المحلي غير متاح','error')));
 }else{
  setSiteStatus('التصفح متاح — التخزين غير مدعوم','pending');
 }
