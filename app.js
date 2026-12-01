@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='amd-ps4-shell-v14';
+const CACHE_NAME='amd-ps4-shell-v15';
 const select=document.getElementById('firmware');
 const firmwareSearch=document.getElementById('firmware-search');
 const firmwareCount=document.getElementById('firmware-count');
