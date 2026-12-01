@@ -54,7 +54,7 @@ for (const id of requiredIds) assert.ok(html.includes('id="' + id + '"'), 'missi
 
 const requiredAssets = [
   './', './index.html', './style.css', './app.js', './sw.js',
-  './manifest.webmanifest', './guide-11.00.html', './data/firmware.json', './data/tools.json'
+  './manifest.webmanifest', './guide-11.00.html', './404.html', './data/firmware.json', './data/tools.json'
 ];
 // GitHub Pages deployment must publish a complete root-level static site.
 assert.ok(fs.existsSync('index.html'), 'deployment artifact must contain root index.html');
@@ -82,8 +82,8 @@ assert.ok(app.includes("https://webkitty.arabpixel.net/"), 'host launch panel mu
 assert.ok(app.includes("getGoldhenCompatibility"), 'firmware details must show official GoldHEN compatibility separately');
 assert.ok(app.includes("new URLSearchParams(location.search).get('fw')"), 'firmware selection must support shareable deep links');
 assert.ok(app.includes("url.searchParams.set('fw',version)"), 'selected firmware must update the shareable URL');
-assert.ok(app.includes("amd-ps4-shell-v13"), 'app must use the new cache version');
-assert.ok(sw.includes("amd-ps4-shell-v13"), 'service worker must use the new cache version');
+assert.ok(app.includes("amd-ps4-shell-v14"), 'app must use the new cache version');
+assert.ok(sw.includes("amd-ps4-shell-v14"), 'service worker must use the new cache version');
 assert.ok(sw.includes("event.request.mode==='navigate'"), 'offline fallback must be limited to page navigation');
 assert.ok(sw.includes("status:503"), 'missing offline assets must return an explicit unavailable response');
 
