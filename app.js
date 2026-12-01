@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='amd-ps4-shell-v11';
+const CACHE_NAME='amd-ps4-shell-v12';
 const select=document.getElementById('firmware');
 const firmwareSearch=document.getElementById('firmware-search');
 const firmwareCount=document.getElementById('firmware-count');
@@ -9,7 +9,7 @@ const offlineResult=document.getElementById('offline-result');
 const siteStatus=document.getElementById('site-status');
 const catalogPath='./data/firmware.json';
 const toolsPath='./data/tools.json';
-const coreFiles=['./','./index.html','./style.css','./app.js','./sw.js','./manifest.webmanifest',catalogPath,toolsPath];
+const coreFiles=['./','./index.html','./style.css','./app.js','./sw.js','./manifest.webmanifest','./guide-11.00.html',catalogPath,toolsPath];
 let firmwareCatalog=null;
 let toolsCatalog=null;
 let activeToolFilter='all';
