@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Amd.Ps4 — واجهة عربية لمشروع هوست PS4.">
+  <title>Amd.Ps4 | PS4 Offline Host</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Amd.Ps4 الرئيسية"><span class="brand-mark">A</span><span>Amd<span class="accent">.Ps4</span></span></a>
+    <span class="status"><i></i> إصدار تجريبي</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">PLAYSTATION 4 · OFFLINE HOST</p>
+      <h1>هوست <span class="accent">Amd.Ps4</span></h1>
+      <p class="lead">واجهة عربية موحّدة لمشروع أدوات PS4، مصممة لتكون خفيفة وقابلة للتشغيل دون إنترنت بعد تجهيز ملفاتها.</p>
+      <div class="notice"><strong>تنبيه:</strong> هذه النسخة هي الهيكل الأولي فقط. لم تتم إضافة ملفات الاستغلال أو الحمولة (Payloads) بعد، لذلك لا تشغّل أي خيار على جهازك حالياً.</div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">DEVICE SETTINGS</p><h2>إعداد الجهاز</h2></div><span class="tag">قيد التطوير</span></div>
+      <label for="firmware">إصدار نظام PS4</label>
+      <select id="firmware">
+        <option value="">اختر إصدار النظام</option>
+        <option>5.05</option><option>6.72</option><option>7.02</option><option>7.50</option>
+        <option>7.51</option><option>7.55</option><option>8.00</option><option>8.03</option>
+        <option>8.50</option><option>9.00</option><option>9.03</option><option>9.04</option>
+        <option>9.50</option><option>9.51</option><option>9.60</option><option>10.00</option>
+        <option>10.01</option><option>10.50</option><option>10.70</option><option>10.71</option>
+        <option>11.00</option><option>11.02</option><option>11.50</option><option>11.52</option>
+        <option>12.00</option><option>12.02</option><option>12.50</option><option>12.52</option>
+      </select>
+      <div class="firmware-result" id="firmware-result" aria-live="polite">اختر إصدار النظام لعرض حالة الدعم عند توفر ملفات موثوقة.</div>
+      <button class="primary" id="check-button" type="button">فحص حالة الإصدار</button>
+    </section>
+    <section class="grid">
+      <article class="mini-card"><span class="icon">◈</span><h3>واجهة خفيفة</h3><p>تصميم متوافق مع متصفح PS4 وشاشات الهاتف.</p></article>
+      <article class="mini-card"><span class="icon">▣</span><h3>وضع دون إنترنت</h3><p>تهيئة التخزين المؤقت للواجهة بعد أول زيارة.</p></article>
+      <article class="mini-card"><span class="icon">＋</span><h3>تحديثات منظمة</h3><p>إضافة الملفات والتحقق من توافقها قبل تفعيلها.</p></article>
+    </section>
+    <section class="panel steps">
+      <p class="eyebrow">GETTING STARTED</p><h2>طريقة الاستخدام لاحقاً</h2>
+      <ol><li>افتح صفحة الهوست من متصفح PS4.</li><li>اتصل بالإنترنت أول مرة حتى تُحمّل ملفات الواجهة.</li><li>بعد تجهيز ملفات وضع عدم الاتصال، يمكن فتح الواجهة دون إنترنت.</li><li>لا تثبّت تحديثاً للنظام ولا تشغّل ملفات غير موثوقة.</li></ol>
+    </section>
+  </main>
+  <footer><span>Amd.Ps4</span><span>مشروع مجتمعي تجريبي · لا يتبع Sony</span></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
