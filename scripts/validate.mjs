@@ -24,6 +24,12 @@ for (const item of firmware.firmware_versions) {
 
 const byVersion = new Map(firmware.firmware_versions.map(item => [item.version, item]));
 assert.ok(byVersion.get('14.02')?.host_chain?.includes('Afterglow'), '14.02 host chain must be documented');
+assert.ok(byVersion.get('7.50')?.host_chain?.includes('PSFree'), '7.x PSFree/Lapse chain must be documented');
+assert.ok(byVersion.get('11.50')?.host_chain?.includes('Slopkit'), '11.50 Slopkit/Lapse chain must be documented');
+assert.ok(byVersion.get('13.52')?.host_chain?.includes('Relapse'), '13.52 Relapse chain must be documented');
+for (const item of firmware.firmware_versions) {
+  if (item.host_chain) assert.ok(item.host_source_url?.startsWith('https://github.com/ArabPixel/WebKitty/'), 'host chain must cite upstream source: ' + item.version);
+}
 assert.equal(byVersion.get('14.01')?.host_chain ?? null, null, '14.01 must not be listed as supported');
 const goldhen = tools.tools.find(item => item.id === 'goldhen');
 assert.ok(goldhen && goldhen.firmware.includes('11.00'), 'official GoldHEN compatibility must include 11.00');
