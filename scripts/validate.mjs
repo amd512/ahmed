@@ -66,6 +66,11 @@ assert.ok(app.includes("populateFirmwareOptions"), 'firmware catalog must suppor
 assert.ok(app.includes("firmwareSearch.addEventListener('input'"), 'firmware search must update the version list');
 assert.ok(html.includes('id="firmware-search"'), 'firmware search input must exist in the interface');
 assert.ok(app.includes("أعد تحميل الصفحة لتفعيله"), 'service worker status must not claim control before it is active');
+assert.ok(app.includes("getGoldhenCompatibility"), 'firmware details must show official GoldHEN compatibility separately');
+assert.ok(app.includes("searchParams.get('fw')"), 'firmware selection must support shareable deep links');
+assert.ok(app.includes("url.searchParams.set('fw',version)"), 'selected firmware must update the shareable URL');
+assert.ok(app.includes("amd-ps4-shell-v11"), 'app must use the new cache version');
+assert.ok(sw.includes("amd-ps4-shell-v11"), 'service worker must use the new cache version');
 assert.ok(sw.includes("event.request.mode==='navigate'"), 'offline fallback must be limited to page navigation');
 assert.ok(sw.includes("status:503"), 'missing offline assets must return an explicit unavailable response');
 
