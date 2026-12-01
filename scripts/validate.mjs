@@ -59,6 +59,8 @@ const requiredAssets = [
 // GitHub Pages deployment must publish a complete root-level static site.
 assert.ok(fs.existsSync('index.html'), 'deployment artifact must contain root index.html');
 assert.ok(fs.existsSync('.nojekyll'), 'deployment artifact must contain root .nojekyll');
+assert.ok(fs.existsSync('404.html'), 'deployment artifact must contain the custom 404 page');
+assert.ok(read('404.html').includes('href="./"'), '404 page must link back to the site root');
 for (const asset of requiredAssets.filter(item => item !== './')) {
   assert.ok(fs.existsSync(asset.replace(/^\.\//, '')), 'deployment asset is missing: ' + asset);
 }
