@@ -4,39 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Amd.Ps4 — واجهة عربية لمشروع هوست PS4.">
-  <title>Amd.Ps4 | PS4 Offline Host</title>
+  <meta name="description" content="Amd.Ps4 — دليل عربي لأدوات PS4 وسجل توافق الأنظمة مع فحص التخزين دون إنترنت.">
+  <title>Amd.Ps4 | PS4 Host</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="Amd.Ps4 الرئيسية"><span class="brand-mark">A</span><span>Amd<span class="accent">.Ps4</span></span></a>
-    <span class="status"><i></i> إصدار تجريبي</span>
+    <span class="status" id="site-status"><i></i> جارٍ فحص الموقع</span>
   </header>
   <main>
     <section class="hero">
-      <p class="eyebrow">PLAYSTATION 4 · OFFLINE HOST</p>
+      <p class="eyebrow">PLAYSTATION 4 · COMMUNITY PROJECT</p>
       <h1>هوست <span class="accent">Amd.Ps4</span></h1>
-      <p class="lead">واجهة عربية موحّدة لأدوات PS4، مع سجل إصدارات ودليل للمشاريع والحمولات.</p>
-      <div class="notice"><strong>أحدث GoldHEN:</strong> صفحة GoldHEN الرسمية تعرض الإصدار 2.4b18، بينما إصدار 2.4b18.14 مذكور ضمن حزمة هوست مجتمعي منفصل. لا تخلط بين إصدار GoldHEN وبين اكتمال استغلال النظام. <a href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener noreferrer">إصدارات GoldHEN الرسمية</a> · <a href="https://github.com/patnawa/GoldhenPS4/releases" target="_blank" rel="noopener noreferrer">إصدارات الهوست المجتمعي</a>.</div>
-      <div class="notice"><strong>تنبيه مهم:</strong> هذه نسخة تنظيمية تجريبية. لا يتم تنزيل أو تشغيل أي Payload تلقائياً. يجب التحقق من مصدر الملف وتوافقه مع إصدار النظام وطراز الجهاز قبل استخدامه.</div>
+      <p class="lead">بوابة عربية موحّدة لسجل أنظمة PS4، ومراجع الأدوات، وحالة التخزين المحلي. اختر إصدار جهازك لتظهر لك المعلومات المتاحة بوضوح.</p>
+      <div class="notice"><strong>تنويه التوافق:</strong> وجود إصدار في القائمة لا يعني أن الجيلبريك يعمل عليه. نعرض حالة التحقق كما وردت في المصادر، ونفصل بين الدعم الرسمي والمسارات المجتمعية غير المثبتة. لا توجد حمولة استغلال تنفيذية مدمجة في هذا الموقع.</div>
     </section>
 
     <section class="panel">
-      <div class="section-head"><div><p class="eyebrow">DEVICE SETTINGS</p><h2>إعداد الجهاز</h2></div><span class="tag">قيد التطوير</span></div>
+      <div class="section-head"><div><p class="eyebrow">DEVICE SETTINGS</p><h2>إعداد الجهاز</h2></div><span class="tag">اختيار يدوي</span></div>
       <label for="firmware">إصدار نظام PS4</label>
-      <p class="hint">ملاحظة: المتصفح لا يستطيع قراءة إصدار النظام تلقائياً؛ اختره يدوياً من القائمة.</p>
-      <select id="firmware" disabled><option value="">جارٍ تحميل قائمة الإصدارات...</option></select>
-      <button class="primary" id="check-button" type="button" disabled>فحص حالة الإصدار</button>
+      <p class="hint">افتح الإعدادات في جهازك واقرأ رقم إصدار النظام، ثم اختر الرقم نفسه هنا. الموقع لا يقرأ Firmware تلقائياً.</p>
+      <select id="firmware" disabled><option value="">جارٍ تحميل سجل الإصدارات...</option></select>
+      <button class="primary" id="check-button" type="button" disabled>عرض حالة الإصدار</button>
       <div class="firmware-result" id="firmware-result" aria-live="polite">سيتم عرض حالة الإصدار من سجل المشروع.</div>
       <div class="firmware-details" id="firmware-details" aria-live="polite"></div>
     </section>
 
     <section class="panel">
-      <div class="section-head"><div><p class="eyebrow">TOOLS LIBRARY</p><h2>مكتبة الأدوات والحمولات</h2></div><span class="tag">دليل المصادر</span></div>
-      <p>اختر أداة لعرض وظيفتها ومصدرها وحالة التحقق. الروابط تفتح مستودعات المطورين الأصلية.</p>
-      <label class="compat-toggle"><input type="checkbox" id="compatible-only"> عرض الأدوات التي تذكر هذا الإصدار فقط</label>
+      <div class="section-head"><div><p class="eyebrow">TOOLS LIBRARY</p><h2>مكتبة الأدوات والمراجع</h2></div><span class="tag" id="tools-count">جارٍ التحميل</span></div>
+      <p>هذه المكتبة دليل للمشاريع ومصادر المطورين، وليست قائمة ملفات تشغيل جاهزة. راجع ملاحظات كل أداة قبل الانتقال إلى مصدرها.</p>
+      <label for="tools-search">البحث في المكتبة</label>
+      <input id="tools-search" class="search-input" type="search" placeholder="ابحث باسم الأداة أو وظيفتها..." autocomplete="off">
+      <label class="compat-toggle"><input type="checkbox" id="compatible-only"> عرض الأدوات التي تذكر إصدار Firmware المختار في بياناتها فقط</label>
       <div class="tool-filters" id="tool-filters" aria-label="تصفية الأدوات">
         <button type="button" class="filter active" data-filter="all">الكل</button>
         <button type="button" class="filter" data-filter="Homebrew Enabler">GoldHEN</button>
@@ -49,34 +50,35 @@
         <button type="button" class="filter" data-filter="إدارة الحفظ">Apollo</button>
       </div>
       <div id="tools-list" class="tools-list" aria-live="polite">جارٍ تحميل دليل الأدوات...</div>
-      <div class="firmware-result" id="tools-notice"></div>
+      <div class="firmware-result" id="tools-notice" aria-live="polite"></div>
     </section>
 
     <section class="panel">
-      <div class="section-head"><div><p class="eyebrow">COMMUNITY HOST</p><h2>هوست مجتمعي بإصدارات أوسع</h2></div><span class="tag">رابط خارجي</span></div>
-      <p>آخر إصدار منشور لهذا الهوست هو 1.0.7. يذكر توجيه 14.00 و14.02، لكن مطوّره يصرّح أن مرحلة النواة وعناوين 14.x لم تثبت على جهاز فعلي؛ واختبار 14.02 يصل إلى مرحلة WebKit فقط. الإصدار 14.01 يرفضه الهوست صراحةً. هذا مشروع خارجي وليس جزءاً من Amd.Ps4.</p>
-      <a class="source-link" href="https://patnawa.github.io/GoldhenPS4/g2all/" target="_blank" rel="noopener noreferrer">فتح الهوست المجتمعي 1.0.7 — راجع التحذيرات أولاً</a>
+      <div class="section-head"><div><p class="eyebrow">COMMUNITY HOST</p><h2>مرجع الهوست المجتمعي</h2></div><span class="tag">مشروع خارجي</span></div>
+      <p>الهوست المجتمعي patnawa 1.0.7 يذكر مسارات لأنظمة أوسع، لكن مطوّره يوضح أن مرحلة النواة وعناوين 14.x لم تثبت على جهاز فعلي، وأن اختبار 14.02 يصل إلى مرحلة WebKit فقط. كما يرفض 14.01 صراحةً. هذه معلومات عن مشروع خارجي وليست شهادة توافق من Amd.Ps4.</p>
+      <a class="source-link" href="https://github.com/patnawa/GoldhenPS4/releases" target="_blank" rel="noopener noreferrer">قراءة ملاحظات وإصدارات الهوست المجتمعي</a>
     </section>
 
     <section class="panel">
-      <div class="section-head"><div><p class="eyebrow">LOCAL STORAGE</p><h2>حالة العمل دون إنترنت</h2></div><span class="tag">فحص الواجهة</span></div>
-      <p>يفحص هذا القسم ملفات الموقع وسجلاته المخزنة محلياً فقط، ولا يفحص وجود استغلال أو حمولة على جهاز PS4.</p>
-      <button class="primary" id="check-offline" type="button">فحص ملفات الواجهة</button>
-      <div class="firmware-result" id="offline-result" aria-live="polite">اضغط فحص لمعرفة حالة التخزين المحلي.</div>
+      <div class="section-head"><div><p class="eyebrow">OFFLINE CHECK</p><h2>فحص ملفات الموقع دون إنترنت</h2></div><span class="tag">تخزين الواجهة</span></div>
+      <p>يفحص هذا الاختبار وجود ملفات الموقع والسجلات في Cache API فقط. لا يفحص الاستغلال أو GoldHEN ولا يثبت عمل أي حمولة على الجهاز.</p>
+      <button class="primary" id="check-offline" type="button">فحص الملفات المخزنة</button>
+      <button class="secondary" id="update-cache" type="button">تحديث ملفات الموقع</button>
+      <div class="firmware-result" id="offline-result" aria-live="polite">حمّل الموقع أول مرة مع اتصال الإنترنت، ثم نفّذ الفحص.</div>
     </section>
 
     <section class="grid">
-      <article class="mini-card"><span class="icon">◈</span><h3>واجهة خفيفة</h3><p>تصميم متوافق مع الهاتف ومتصفح PS4.</p></article>
-      <article class="mini-card"><span class="icon">▣</span><h3>وضع دون إنترنت</h3><p>تخزين ملفات الواجهة وسجلات الأدوات بعد أول زيارة.</p></article>
-      <article class="mini-card"><span class="icon">＋</span><h3>مصادر موثوقة</h3><p>روابط للمستودعات الأصلية مع توضيح حالة التحقق.</p></article>
+      <article class="mini-card"><span class="icon">◈</span><h3>واجهة عربية</h3><p>تصميم متجاوب للهاتف ومتصفح PS4.</p></article>
+      <article class="mini-card"><span class="icon">▣</span><h3>سجل منظم</h3><p>تمييز حالة التحقق عن مجرد ذكر Firmware في مصدر خارجي.</p></article>
+      <article class="mini-card"><span class="icon">＋</span><h3>مصادر واضحة</h3><p>روابط للمستودعات الأصلية مع توضيح حدود المعلومات.</p></article>
     </section>
 
     <section class="panel steps">
       <p class="eyebrow">GETTING STARTED</p><h2>طريقة الاستخدام</h2>
-      <ol><li>افتح الموقع مع الإنترنت أول مرة لتحميل ملفات الواجهة والسجلات.</li><li>اختر إصدار نظام جهازك واقرأ حالة التحقق.</li><li>افتح دليل الأداة وانتقل إلى مصدر المطور الأصلي.</li><li>لا تشغّل ملفاً قبل التحقق من الإصدار والطراز والمتطلبات.</li></ol>
+      <ol><li>اختر إصدار النظام المطابق لجهازك.</li><li>اقرأ حالة التحقق والملاحظات قبل استخدام أي أداة.</li><li>افتح مصدر المطور الأصلي وتأكد من رقم الإصدار والمتطلبات.</li><li>للاستخدام دون إنترنت، افتح الموقع أول مرة باتصال إنترنت وانتظر اكتمال التخزين ثم افحص الملفات.</li></ol>
     </section>
   </main>
-  <footer><span>Amd.Ps4</span><span>مشروع مجتمعي تجريبي · لا يتبع Sony</span></footer>
+  <footer><span>Amd.Ps4</span><span>مشروع مجتمعي مستقل · غير تابع لشركة Sony</span></footer>
   <script src="./app.js"></script>
 </body>
 </html>
