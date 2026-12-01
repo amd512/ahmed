@@ -19,42 +19,34 @@
       <p class="eyebrow">PLAYSTATION 4 · OFFLINE HOST</p>
       <h1>هوست <span class="accent">Amd.Ps4</span></h1>
       <p class="lead">واجهة عربية موحّدة لمشروع أدوات PS4، مصممة لتكون خفيفة وقابلة للتشغيل دون إنترنت بعد تجهيز ملفاتها.</p>
-      <div class="notice"><strong>تنبيه مهم:</strong> هذه نسخة واجهة وتجربة فقط. لم تتم إضافة أو اعتماد أي ملفات استغلال أو Payloads، ولا يعني ظهور إصدار في القائمة أنه مدعوم أو قابل للتشغيل.</div>
+      <div class="notice"><strong>تنبيه مهم:</strong> هذه نسخة تطويرية. لا توجد حالياً ملفات استغلال أو Payloads مضافة أو معتمدة. إدراج إصدار في القائمة لا يعني أنه مدعوم أو قابل للتشغيل.</div>
     </section>
 
     <section class="panel">
       <div class="section-head"><div><p class="eyebrow">DEVICE SETTINGS</p><h2>إعداد الجهاز</h2></div><span class="tag">قيد التطوير</span></div>
       <label for="firmware">إصدار نظام PS4</label>
-      <select id="firmware">
-        <option value="">اختر إصدار النظام</option>
-        <option>5.05</option><option>6.72</option><option>7.02</option><option>7.50</option>
-        <option>7.51</option><option>7.55</option><option>8.00</option><option>8.03</option>
-        <option>8.50</option><option>9.00</option><option>9.03</option><option>9.04</option>
-        <option>9.50</option><option>9.51</option><option>9.60</option><option>10.00</option>
-        <option>10.01</option><option>10.50</option><option>10.70</option><option>10.71</option>
-        <option>11.00</option><option>11.02</option><option>11.50</option><option>11.52</option>
-        <option>12.00</option><option>12.02</option><option>12.50</option><option>12.52</option>
-      </select>
-      <div class="firmware-result" id="firmware-result" aria-live="polite">اختر إصدار النظام لعرض حالة تسجيله في قائمة المشروع. التوافق غير معتمد حالياً.</div>
-      <button class="primary" id="check-button" type="button">فحص حالة الإصدار</button>
+      <select id="firmware" disabled><option value="">جارٍ تحميل قائمة الإصدارات...</option></select>
+      <button class="primary" id="check-button" type="button" disabled>فحص حالة الإصدار</button>
+      <div class="firmware-result" id="firmware-result" aria-live="polite">سيتم عرض حالة الإصدار من سجل المشروع.</div>
+      <div class="firmware-details" id="firmware-details" aria-live="polite"></div>
     </section>
 
     <section class="panel">
       <div class="section-head"><div><p class="eyebrow">LOCAL STORAGE</p><h2>حالة العمل دون إنترنت</h2></div><span class="tag">فحص الواجهة</span></div>
-      <p>يفحص هذا القسم ملفات الموقع الأساسية المخزنة محلياً فقط، ولا يفحص وجود استغلال أو حمولة لجهاز PS4.</p>
+      <p>يفحص هذا القسم ملفات الموقع وسجل إصدارات النظام المخزنة محلياً فقط، ولا يفحص وجود استغلال أو حمولة لجهاز PS4.</p>
       <button class="primary" id="check-offline" type="button">فحص ملفات الواجهة</button>
       <div class="firmware-result" id="offline-result" aria-live="polite">اضغط فحص لمعرفة حالة التخزين المحلي.</div>
     </section>
 
     <section class="grid">
       <article class="mini-card"><span class="icon">◈</span><h3>واجهة خفيفة</h3><p>تصميم متوافق مع متصفح PS4 وشاشات الهاتف.</p></article>
-      <article class="mini-card"><span class="icon">▣</span><h3>وضع دون إنترنت</h3><p>تخزين ملفات الواجهة بعد أول زيارة ناجحة.</p></article>
-      <article class="mini-card"><span class="icon">＋</span><h3>تحديثات منظمة</h3><p>لن يتم تفعيل أي وظيفة قبل التحقق من مصدرها وتوافقها.</p></article>
+      <article class="mini-card"><span class="icon">▣</span><h3>وضع دون إنترنت</h3><p>تخزين ملفات الواجهة وسجل الإصدارات بعد أول زيارة.</p></article>
+      <article class="mini-card"><span class="icon">＋</span><h3>تحديثات منظمة</h3><p>سجل مركزي لتوثيق التوافق ومصادر الملفات قبل تفعيلها.</p></article>
     </section>
 
     <section class="panel steps">
-      <p class="eyebrow">GETTING STARTED</p><h2>طريقة الاستخدام لاحقاً</h2>
-      <ol><li>افتح صفحة الهوست من متصفح PS4.</li><li>اتصل بالإنترنت أول مرة حتى تُحمّل ملفات الواجهة.</li><li>نفّذ فحص ملفات الواجهة للتأكد من تخزين الملفات الأساسية.</li><li>لا تعتبر أي إصدار مدعوماً قبل نشر ملفات موثوقة ومختبرة له.</li></ol>
+      <p class="eyebrow">GETTING STARTED</p><h2>طريقة الاستخدام</h2>
+      <ol><li>افتح صفحة الهوست مع اتصال الإنترنت أول مرة.</li><li>اختر إصدار نظام جهازك واضغط فحص الحالة.</li><li>نفّذ فحص ملفات الواجهة للتأكد من التخزين المحلي.</li><li>لا تشغّل أي ملف أو حمولة قبل التحقق من مصدرها وتوافقها.</li></ol>
     </section>
   </main>
   <footer><span>Amd.Ps4</span><span>مشروع مجتمعي تجريبي · لا يتبع Sony</span></footer>
