@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='amd-ps4-shell-v14';
+const CACHE='amd-ps4-shell-v15';
 const ASSETS=[
  './','./index.html','./style.css','./app.js','./sw.js',
  './manifest.webmanifest','./guide-11.00.html','./404.html','./data/firmware.json','./data/tools.json'
