@@ -6,3 +6,5 @@
 .compat-toggle input{accent-color:var(--accent);width:17px;height:17px}
 .secondary{width:100%;margin-top:9px;background:#20344b;border:1px solid #3b526d;color:var(--text)}
 .dot-ok{background:#55d6be!important}.dot-error{background:#ff7373!important}
+
+#firmware-search{margin-bottom:8px}
