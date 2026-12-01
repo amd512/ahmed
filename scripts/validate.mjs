@@ -47,7 +47,7 @@ for (const item of tools.tools) {
 const requiredIds = [
   'site-status', 'firmware', 'check-button', 'firmware-result', 'firmware-details',
   'tools-search', 'compatible-only', 'tool-filters', 'tools-list', 'tools-count',
-  'tools-notice', 'check-offline', 'update-cache', 'offline-result'
+  'tools-notice', 'check-offline', 'update-cache', 'offline-result', 'open-host', 'host-launch-info'
 ];
 for (const id of requiredIds) assert.ok(html.includes('id="' + id + '"'), 'missing HTML element: ' + id);
 
@@ -66,6 +66,8 @@ assert.ok(app.includes("populateFirmwareOptions"), 'firmware catalog must suppor
 assert.ok(app.includes("firmwareSearch.addEventListener('input'"), 'firmware search must update the version list');
 assert.ok(html.includes('id="firmware-search"'), 'firmware search input must exist in the interface');
 assert.ok(app.includes("أعد تحميل الصفحة لتفعيله"), 'service worker status must not claim control before it is active');
+assert.ok(app.includes("updateHostLaunch(item)"), 'selected firmware must update the PS4 host launch panel');
+assert.ok(app.includes("https://webkitty.arabpixel.net/"), 'host launch panel must use the upstream WebKitty host');
 assert.ok(app.includes("getGoldhenCompatibility"), 'firmware details must show official GoldHEN compatibility separately');
 assert.ok(app.includes("new URLSearchParams(location.search).get('fw')"), 'firmware selection must support shareable deep links');
 assert.ok(app.includes("url.searchParams.set('fw',version)"), 'selected firmware must update the shareable URL');
