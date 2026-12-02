@@ -82,8 +82,8 @@ assert.ok(app.includes("https://webkitty.arabpixel.net/"), 'host launch panel mu
 assert.ok(app.includes("getGoldhenCompatibility"), 'firmware details must show official GoldHEN compatibility separately');
 assert.ok(app.includes("new URLSearchParams(location.search).get('fw')"), 'firmware selection must support shareable deep links');
 assert.ok(app.includes("url.searchParams.set('fw',version)"), 'selected firmware must update the shareable URL');
-assert.ok(app.includes("amd-ps4-shell-v14"), 'app must use the new cache version');
-assert.ok(sw.includes("amd-ps4-shell-v14"), 'service worker must use the new cache version');
+assert.ok(app.includes("amd-ps4-shell-v15"), 'app must use the new cache version');
+assert.ok(sw.includes("amd-ps4-shell-v15"), 'service worker must use the new cache version');
 assert.ok(sw.includes("event.request.mode==='navigate'"), 'offline fallback must be limited to page navigation');
 assert.ok(sw.includes("status:503"), 'missing offline assets must return an explicit unavailable response');
 
